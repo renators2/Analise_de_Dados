@@ -1,0 +1,51 @@
+id,titulo,tipo,genero,ano_lancamento,pais,duracao_min,temporadas,classificacao_indicativa,nota_usuarios,visualizacoes_milhares,data_entrada_catalogo
+1,O Código Perdido,Filme,Ficção Científica,2022,Brasil,112,0,10,8.1,420,2026-01-04
+2,Sombras da Cidade,Série,Suspense,2021,Estados Unidos,48,3,16,8.4,780,2026-01-05
+3,Riso em Família,Filme,Comédia,2019,Brasil,96,0,10,7.2,350,2026-01-06
+4,Planeta Azul,Série,Documentário,2020,Reino Unido,52,2,Livre,8.9,610,2026-01-07
+5,O Último Algoritmo,Filme,Ficção Científica,2024,Estados Unidos,124,0,12,8.6,900,2026-01-08
+6,Corações em Rede,Série,Romance,2023,Brasil,42,1,12,7.5,430,2026-01-09
+7,A Cozinha Maluca,Filme,Comédia,2018,França,101,0,Livre,7.0,250,2026-01-10
+8,Operação Firewall,Série,Ação,2022,Estados Unidos,55,2,14,8.2,820,2026-01-11
+9,Memórias do Sertão,Filme,Drama,2020,Brasil,118,0,12,8.7,510,2026-01-12
+10,Mistério no Campus,Série,Suspense,2024,Brasil,46,1,14,8.0,560,2026-01-13
+11,Galáxias Distantes,Filme,Ficção Científica,2017,Canadá,130,0,10,7.8,390,2026-01-14
+12,A Grande Final,Filme,Esporte,2021,Argentina,108,0,Livre,7.6,300,2026-01-15
+13,Vida de Programador,Série,Comédia,2022,Brasil,28,2,12,8.3,740,2026-01-16
+14,Entre Mundos,Série,Fantasia,2023,Estados Unidos,50,2,12,8.5,880,2026-01-17
+15,Cartas para Ana,Filme,Romance,2016,Portugal,104,0,10,7.9,270,2026-01-18
+16,Detetives Digitais,Série,Suspense,2025,Brasil,44,1,10,8.6,690,2026-01-19
+17,A Jornada do Robô,Filme,Animação,2021,Japão,94,0,Livre,8.8,760,2026-01-20
+18,Código de Honra,Série,Drama,2020,Espanha,49,3,14,8.1,540,2026-01-21
+19,No Ritmo da Rua,Filme,Musical,2019,Estados Unidos,110,0,12,7.4,330,2026-01-22
+20,O Segredo da Floresta,Filme,Aventura,2018,Brasil,102,0,Livre,7.7,410,2026-01-23
+21,Fronteiras do Tempo,Série,Ficção Científica,2024,Canadá,53,1,12,8.9,950,2026-01-24
+22,Amigos por Acaso,Série,Comédia,2017,Brasil,30,4,Livre,7.8,470,2026-01-25
+23,A Ilha Esquecida,Filme,Aventura,2022,Austrália,115,0,10,8.0,520,2026-01-26
+24,Segredos do Tribunal,Série,Drama,2023,Estados Unidos,47,2,16,8.2,720,2026-01-27
+25,Marte 2040,Filme,Ficção Científica,2025,Estados Unidos,128,0,12,8.7,980,2026-01-28
+26,Receitas da Vó,Série,Documentário,2021,Brasil,35,2,Livre,7.9,360,2026-01-29
+27,O Riso Não Para,Filme,Comédia,2023,México,99,0,10,7.3,290,2026-01-30
+28,Caminhos Invisíveis,Filme,Drama,2018,Brasil,121,0,14,8.4,430,2026-01-31
+29,Universo Infantil,Série,Animação,2020,Japão,24,3,Livre,8.5,640,2026-02-01
+30,A Última Mensagem,Filme,Suspense,2024,Espanha,107,0,14,8.0,570,2026-02-02
+31,Batalha das Ideias,Série,Reality,2022,Brasil,60,2,10,7.1,310,2026-02-03
+32,Heróis do Amanhã,Filme,Ação,2021,Estados Unidos,119,0,12,7.9,690,2026-02-04
+33,Além da Tela,Série,Ficção Científica,2025,Brasil,45,1,12,8.8,830,2026-02-05
+34,A Cidade do Silêncio,Filme,Suspense,2019,França,113,0,16,8.1,450,2026-02-06
+35,Pequenos Gênios,Série,Infantil,2023,Brasil,22,1,Livre,8.2,500,2026-02-07
+36,O Jogo da Verdade,Filme,Drama,2024,Argentina,116,0,14,8.3,610,2026-02-08
+37,Expedição Amazônia,Série,Documentário,2022,Brasil,51,2,Livre,8.7,660,2026-02-09
+38,Conexão Lisboa,Filme,Romance,2020,Portugal,103,0,12,7.6,240,2026-02-10
+39,Velocidade Máxima,Série,Ação,2024,Estados Unidos,54,1,14,8.0,790,2026-02-11
+40,O Castelo das Estrelas,Filme,Fantasia,2021,Reino Unido,122,0,Livre,8.4,710,2026-02-12
+41,Casos de Família,Série,Drama,2019,Brasil,43,3,12,7.7,420,2026-02-13
+42,Robôs e Emoções,Filme,Ficção Científica,2023,Japão,117,0,10,8.6,800,2026-02-14
+43,O Chef Impossível,Série,Comédia,2024,França,32,1,Livre,7.5,340,2026-02-15
+44,Noite de Código,Filme,Suspense,2025,Brasil,109,0,14,8.2,620,2026-02-16
+45,Mundo dos Dinossauros,Série,Documentário,2018,Reino Unido,50,2,Livre,8.3,560,2026-02-17
+46,Amor em Python,Filme,Romance,2022,Brasil,98,0,10,7.8,410,2026-02-18
+47,Guardiões da Rede,Série,Ação,2025,Estados Unidos,56,1,12,8.7,990,2026-02-19
+48,Aventuras de Lupi,Filme,Animação,2020,Brasil,88,0,Livre,8.1,530,2026-02-20
+49,Planos Perfeitos,Série,Reality,2021,México,58,2,10,7.0,280,2026-02-21
+50,Futuro em Jogo,Filme,Esporte,2025,Brasil,111,0,Livre,8.0,600,2026-02-22

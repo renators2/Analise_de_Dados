@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atividade de Data Science: Análise de Filmes e Séries</title>
+  <style>
+    :root {
+      --primary: #5b21b6;
+      --secondary: #f3e8ff;
+      --accent: #f59e0b;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #ddd6fe;
+      --success: #15803d;
+      --warning: #b45309;
+      --danger: #b91c1c;
+      --bg: #faf5ff;
+      --card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #2e1065);
+      color: white;
+      padding: 42px 28px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.1rem;
+    }
+
+    header p {
+      max-width: 900px;
+      margin: 14px auto 0;
+      font-size: 1.05rem;
+      opacity: 0.95;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(88, 28, 135, 0.06);
+    }
+
+    h2 {
+      color: var(--primary);
+      margin-top: 0;
+      border-left: 6px solid var(--accent);
+      padding-left: 12px;
+    }
+
+    h3 {
+      color: #3b0764;
+      margin-top: 24px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .info-card {
+      background: var(--secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .info-card strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 10px;
+      margin: 4px 4px 4px 0;
+      border-radius: 999px;
+      background: #f5f3ff;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .highlight {
+      background: #fffbeb;
+      border-left: 6px solid var(--accent);
+      padding: 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+
+    .success {
+      background: #ecfdf5;
+      border-left: 6px solid var(--success);
+      padding: 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+
+    .warning {
+      background: #fff7ed;
+      border-left: 6px solid var(--warning);
+      padding: 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+
+    .danger {
+      background: #fef2f2;
+      border-left: 6px solid var(--danger);
+      padding: 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+
+    ol li, ul li {
+      margin-bottom: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.95rem;
+      background: white;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--primary);
+      color: white;
+    }
+
+    tr:nth-child(even) td {
+      background: #faf5ff;
+    }
+
+    pre {
+      background: #111827;
+      color: #f9fafb;
+      padding: 18px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      border: 1px solid #374151;
+    }
+
+    code {
+      font-family: Consolas, Monaco, "Courier New", monospace;
+    }
+
+    .csv-box {
+      max-height: 380px;
+      overflow-y: auto;
+    }
+
+    .rubrica td:first-child {
+      font-weight: bold;
+      width: 22%;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 26px;
+      font-size: 0.9rem;
+    }
+
+    .print-note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    @media print {
+      header {
+        background: white;
+        color: black;
+        border-bottom: 2px solid #ccc;
+      }
+
+      body {
+        background: white;
+      }
+
+      section {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      pre {
+        white-space: pre-wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Atividade de Data Science: Análise de Filmes e Séries</h1>
+    <p>
+      Uma atividade prática para alunos iniciantes de ADS explorarem dados de filmes e séries,
+      identificando padrões de gênero, popularidade, notas, duração, país de origem e evolução ao longo dos anos.
+    </p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Visão geral da atividade</h2>
+      <p>
+        Nesta atividade, os alunos irão atuar como uma equipe de análise de dados contratada por uma plataforma
+        fictícia de streaming chamada <strong>CineStream</strong>. A empresa deseja entender melhor seu catálogo
+        de filmes e séries para apoiar decisões de curadoria, recomendação de conteúdo e planejamento de novas aquisições.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <strong>Público-alvo</strong>
+          Alunos iniciantes de Análise e Desenvolvimento de Sistemas.
+        </div>
+        <div class="info-card">
+          <strong>Duração sugerida</strong>
+          2 a 4 horas de aula prática.
+        </div>
+        <div class="info-card">
+          <strong>Ferramenta sugerida</strong>
+          Google Colab, Jupyter Notebook ou VS Code com Python.
+        </div>
+        <div class="info-card">
+          <strong>Entrega</strong>
+          Notebook, gráficos, dashboard simples e relatório de descobertas.
+        </div>
+      </div>
+
+      <h3>Competências trabalhadas</h3>
+      <span class="tag">Leitura de CSV</span>
+      <span class="tag">Pandas</span>
+      <span class="tag">Análise exploratória</span>
+      <span class="tag">Agrupamento de dados</span>
+      <span class="tag">Visualização de dados</span>
+      <span class="tag">Média e distribuição</span>
+      <span class="tag">Correlação</span>
+      <span class="tag">Dashboard</span>
+      <span class="tag">Storytelling com dados</span>
+    </section>
+
+    <section>
+      <h2>2. Situação-problema</h2>
+      <p>
+        A plataforma CineStream possui um catálogo com filmes e séries de diferentes gêneros, países e anos de lançamento.
+        A equipe de produto quer responder perguntas como:
+      </p>
+
+      <ul>
+        <li>qual tipo de conteúdo aparece mais no catálogo: filmes ou séries;</li>
+        <li>quais gêneros são mais frequentes;</li>
+        <li>quais gêneros possuem melhor avaliação média;</li>
+        <li>quais países têm mais produções cadastradas;</li>
+        <li>como o catálogo evoluiu ao longo dos anos;</li>
+        <li>se conteúdos mais longos tendem a ter notas melhores;</li>
+        <li>quais títulos merecem destaque em uma campanha da plataforma.</li>
+      </ul>
+
+      <div class="highlight">
+        <strong>Missão dos alunos:</strong> transformar uma tabela de filmes e séries em informações visuais e conclusões
+        úteis para a equipe da CineStream.
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Objetivos de aprendizagem</h2>
+      <p>Ao final da atividade, o aluno deverá ser capaz de:</p>
+
+      <ol>
+        <li>importar uma base CSV com dados de filmes e séries;</li>
+        <li>entender o significado das colunas do dataset;</li>
+        <li>calcular indicadores gerais sobre o catálogo;</li>
+        <li>agrupar dados por tipo, gênero, país e ano;</li>
+        <li>criar gráficos de barras, pizza, linha e dispersão;</li>
+        <li>identificar padrões de popularidade e avaliação;</li>
+        <li>interpretar os resultados obtidos;</li>
+        <li>formular recomendações baseadas em dados.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>4. Dicionário da base de dados</h2>
+      <p>
+        A base representa um catálogo fictício de uma plataforma de streaming. Cada linha corresponde a um título.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Coluna</th>
+            <th>Descrição</th>
+            <th>Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>id</td>
+            <td>Identificador único do título.</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>titulo</td>
+            <td>Nome do filme ou série.</td>
+            <td>O Código Perdido</td>
+          </tr>
+          <tr>
+            <td>tipo</td>
+            <td>Indica se o conteúdo é Filme ou Série.</td>
+            <td>Filme</td>
+          </tr>
+          <tr>
+            <td>genero</td>
+            <td>Gênero principal do conteúdo.</td>
+            <td>Ficção Científica</td>
+          </tr>
+          <tr>
+            <td>ano_lancamento</td>
+            <td>Ano em que o título foi lançado.</td>
+            <td>2022</td>
+          </tr>
+          <tr>
+            <td>pais</td>
+            <td>País de origem da produção.</td>
+            <td>Brasil</td>
+          </tr>
+          <tr>
+            <td>duracao_min</td>
+            <td>Duração em minutos. Para séries, representa a duração média por episódio.</td>
+            <td>105</td>
+          </tr>
+          <tr>
+            <td>temporadas</td>
+            <td>Número de temporadas. Para filmes, o valor é 0.</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>classificacao_indicativa</td>
+            <td>Classificação indicativa do conteúdo.</td>
+            <td>12</td>
+          </tr>
+          <tr>
+            <td>nota_usuarios</td>
+            <td>Nota média dada pelos usuários, variando de 0 a 10.</td>
+            <td>8.4</td>
+          </tr>
+          <tr>
+            <td>visualizacoes_milhares</td>
+            <td>Quantidade de visualizações em milhares.</td>
+            <td>520</td>
+          </tr>
+          <tr>
+            <td>data_entrada_catalogo</td>
+            <td>Data em que o título entrou no catálogo da plataforma.</td>
+            <td>2026-01-15</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>5. Base de dados em CSV</h2>
+      <p>
+        Copie o conteúdo abaixo e salve em um arquivo chamado <strong>catalogo_filmes_series.csv</strong>.
+        Depois, faça o upload no Google Colab ou coloque o arquivo na mesma pasta do notebook.
+      </p>
+
+      <div class="warning">
+        <strong>Observação didática:</strong> a base é fictícia, mas foi montada para parecer realista e permitir boas análises.
+      </div>
+
+      <pre class="csv-box"><code>id,titulo,tipo,genero,ano_lancamento,pais,duracao_min,temporadas,classificacao_indicativa,nota_usuarios,visualizacoes_milhares,data_entrada_catalogo
+1,O Código Perdido,Filme,Ficção Científica,2022,Brasil,112,0,10,8.1,420,2026-01-04
+2,Sombras da Cidade,Série,Suspense,2021,Estados Unidos,48,3,16,8.4,780,2026-01-05
+3,Riso em Família,Filme,Comédia,2019,Brasil,96,0,10,7.2,350,2026-01-06
+4,Planeta Azul,Série,Documentário,2020,Reino Unido,52,2,Livre,8.9,610,2026-01-07
+5,O Último Algoritmo,Filme,Ficção Científica,2024,Estados Unidos,124,0,12,8.6,900,2026-01-08
+6,Corações em Rede,Série,Romance,2023,Brasil,42,1,12,7.5,430,2026-01-09
+7,A Cozinha Maluca,Filme,Comédia,2018,França,101,0,Livre,7.0,250,2026-01-10
+8,Operação Firewall,Série,Ação,2022,Estados Unidos,55,2,14,8.2,820,2026-01-11
+9,Memórias do Sertão,Filme,Drama,2020,Brasil,118,0,12,8.7,510,2026-01-12
+10,Mistério no Campus,Série,Suspense,2024,Brasil,46,1,14,8.0,560,2026-01-13
+11,Galáxias Distantes,Filme,Ficção Científica,2017,Canadá,130,0,10,7.8,390,2026-01-14
+12,A Grande Final,Filme,Esporte,2021,Argentina,108,0,Livre,7.6,300,2026-01-15
+13,Vida de Programador,Série,Comédia,2022,Brasil,28,2,12,8.3,740,2026-01-16
+14,Entre Mundos,Série,Fantasia,2023,Estados Unidos,50,2,12,8.5,880,2026-01-17
+15,Cartas para Ana,Filme,Romance,2016,Portugal,104,0,10,7.9,270,2026-01-18
+16,Detetives Digitais,Série,Suspense,2025,Brasil,44,1,10,8.6,690,2026-01-19
+17,A Jornada do Robô,Filme,Animação,2021,Japão,94,0,Livre,8.8,760,2026-01-20
+18,Código de Honra,Série,Drama,2020,Espanha,49,3,14,8.1,540,2026-01-21
+19,No Ritmo da Rua,Filme,Musical,2019,Estados Unidos,110,0,12,7.4,330,2026-01-22
+20,O Segredo da Floresta,Filme,Aventura,2018,Brasil,102,0,Livre,7.7,410,2026-01-23
+21,Fronteiras do Tempo,Série,Ficção Científica,2024,Canadá,53,1,12,8.9,950,2026-01-24
+22,Amigos por Acaso,Série,Comédia,2017,Brasil,30,4,Livre,7.8,470,2026-01-25
+23,A Ilha Esquecida,Filme,Aventura,2022,Austrália,115,0,10,8.0,520,2026-01-26
+24,Segredos do Tribunal,Série,Drama,2023,Estados Unidos,47,2,16,8.2,720,2026-01-27
+25,Marte 2040,Filme,Ficção Científica,2025,Estados Unidos,128,0,12,8.7,980,2026-01-28
+26,Receitas da Vó,Série,Documentário,2021,Brasil,35,2,Livre,7.9,360,2026-01-29
+27,O Riso Não Para,Filme,Comédia,2023,México,99,0,10,7.3,290,2026-01-30
+28,Caminhos Invisíveis,Filme,Drama,2018,Brasil,121,0,14,8.4,430,2026-01-31
+29,Universo Infantil,Série,Animação,2020,Japão,24,3,Livre,8.5,640,2026-02-01
+30,A Última Mensagem,Filme,Suspense,2024,Espanha,107,0,14,8.0,570,2026-02-02
+31,Batalha das Ideias,Série,Reality,2022,Brasil,60,2,10,7.1,310,2026-02-03
+32,Heróis do Amanhã,Filme,Ação,2021,Estados Unidos,119,0,12,7.9,690,2026-02-04
+33,Além da Tela,Série,Ficção Científica,2025,Brasil,45,1,12,8.8,830,2026-02-05
+34,A Cidade do Silêncio,Filme,Suspense,2019,França,113,0,16,8.1,450,2026-02-06
+35,Pequenos Gênios,Série,Infantil,2023,Brasil,22,1,Livre,8.2,500,2026-02-07
+36,O Jogo da Verdade,Filme,Drama,2024,Argentina,116,0,14,8.3,610,2026-02-08
+37,Expedição Amazônia,Série,Documentário,2022,Brasil,51,2,Livre,8.7,660,2026-02-09
+38,Conexão Lisboa,Filme,Romance,2020,Portugal,103,0,12,7.6,240,2026-02-10
+39,Velocidade Máxima,Série,Ação,2024,Estados Unidos,54,1,14,8.0,790,2026-02-11
+40,O Castelo das Estrelas,Filme,Fantasia,2021,Reino Unido,122,0,Livre,8.4,710,2026-02-12
+41,Casos de Família,Série,Drama,2019,Brasil,43,3,12,7.7,420,2026-02-13
+42,Robôs e Emoções,Filme,Ficção Científica,2023,Japão,117,0,10,8.6,800,2026-02-14
+43,O Chef Impossível,Série,Comédia,2024,França,32,1,Livre,7.5,340,2026-02-15
+44,Noite de Código,Filme,Suspense,2025,Brasil,109,0,14,8.2,620,2026-02-16
+45,Mundo dos Dinossauros,Série,Documentário,2018,Reino Unido,50,2,Livre,8.3,560,2026-02-17
+46,Amor em Python,Filme,Romance,2022,Brasil,98,0,10,7.8,410,2026-02-18
+47,Guardiões da Rede,Série,Ação,2025,Estados Unidos,56,1,12,8.7,990,2026-02-19
+48,Aventuras de Lupi,Filme,Animação,2020,Brasil,88,0,Livre,8.1,530,2026-02-20
+49,Planos Perfeitos,Série,Reality,2021,México,58,2,10,7.0,280,2026-02-21
+50,Futuro em Jogo,Filme,Esporte,2025,Brasil,111,0,Livre,8.0,600,2026-02-22</code></pre>
+    </section>
+
+    <section>
+      <h2>6. Roteiro da atividade no Google Colab</h2>
+
+      <h3>Etapa 1 — Importar as bibliotecas</h3>
+      <pre><code>import pandas as pd
+import matplotlib.pyplot as plt</code></pre>
+
+      <h3>Etapa 2 — Carregar a base de dados</h3>
+      <pre><code>df = pd.read_csv("catalogo_filmes_series.csv")
+
+df.head()</code></pre>
+
+      <h3>Etapa 3 — Conhecer a estrutura da base</h3>
+      <pre><code>df.info()
+df.describe(include="all")</code></pre>
+
+      <p>Peça para os alunos responderem:</p>
+      <ul>
+        <li>Quantos títulos existem na base?</li>
+        <li>Quantas colunas existem?</li>
+        <li>Quais colunas são numéricas?</li>
+        <li>Quais colunas são categóricas?</li>
+        <li>A base possui dados ausentes?</li>
+      </ul>
+
+      <h3>Etapa 4 — Converter a coluna de data</h3>
+      <pre><code>df["data_entrada_catalogo"] = pd.to_datetime(df["data_entrada_catalogo"])
+
+df.info()</code></pre>
+
+      <h3>Etapa 5 — Calcular indicadores gerais</h3>
+      <pre><code>total_titulos = len(df)
+total_filmes = len(df[df["tipo"] == "Filme"])
+total_series = len(df[df["tipo"] == "Série"])
+nota_media = df["nota_usuarios"].mean()
+duracao_media = df["duracao_min"].mean()
+visualizacoes_total = df["visualizacoes_milhares"].sum()
+
+print("Total de títulos:", total_titulos)
+print("Total de filmes:", total_filmes)
+print("Total de séries:", total_series)
+print("Nota média:", round(nota_media, 2))
+print("Duração média:", round(duracao_media, 2), "minutos")
+print("Total de visualizações:", visualizacoes_total, "milhares")</code></pre>
+
+      <h3>Etapa 6 — Quantidade de filmes e séries</h3>
+      <pre><code>conteudos_por_tipo = df["tipo"].value_counts()
+
+conteudos_por_tipo.plot(kind="pie", autopct="%1.1f%%")
+plt.title("Distribuição do catálogo por tipo")
+plt.ylabel("")
+plt.show()</code></pre>
+
+      <h3>Etapa 7 — Gêneros mais frequentes</h3>
+      <pre><code>generos = df["genero"].value_counts()
+
+generos.plot(kind="bar")
+plt.title("Quantidade de títulos por gênero")
+plt.xlabel("Gênero")
+plt.ylabel("Quantidade")
+plt.xticks(rotation=45)
+plt.show()</code></pre>
+
+      <h3>Etapa 8 — Nota média por gênero</h3>
+      <pre><code>nota_por_genero = df.groupby("genero")["nota_usuarios"].mean().sort_values(ascending=False)
+
+nota_por_genero.plot(kind="bar")
+plt.title("Nota média por gênero")
+plt.xlabel("Gênero")
+plt.ylabel("Nota média")
+plt.xticks(rotation=45)
+plt.show()</code></pre>
+
+      <h3>Etapa 9 — Visualizações por gênero</h3>
+      <pre><code>visualizacoes_por_genero = df.groupby("genero")["visualizacoes_milhares"].sum().sort_values(ascending=False)
+
+visualizacoes_por_genero.plot(kind="bar")
+plt.title("Visualizações por gênero")
+plt.xlabel("Gênero")
+plt.ylabel("Visualizações em milhares")
+plt.xticks(rotation=45)
+plt.show()</code></pre>
+
+      <h3>Etapa 10 — Produções por país</h3>
+      <pre><code>titulos_por_pais = df["pais"].value_counts()
+
+titulos_por_pais.plot(kind="bar")
+plt.title("Quantidade de títulos por país")
+plt.xlabel("País")
+plt.ylabel("Quantidade")
+plt.xticks(rotation=45)
+plt.show()</code></pre>
+
+      <h3>Etapa 11 — Evolução de lançamentos por ano</h3>
+      <pre><code>lancamentos_por_ano = df.groupby("ano_lancamento").size()
+
+lancamentos_por_ano.plot(kind="line", marker="o")
+plt.title("Quantidade de títulos por ano de lançamento")
+plt.xlabel("Ano de lançamento")
+plt.ylabel("Quantidade")
+plt.show()</code></pre>
+
+      <h3>Etapa 12 — Relação entre duração e nota</h3>
+      <pre><code>df.plot(kind="scatter", x="duracao_min", y="nota_usuarios")
+plt.title("Relação entre duração e nota dos usuários")
+plt.xlabel("Duração em minutos")
+plt.ylabel("Nota dos usuários")
+plt.show()</code></pre>
+
+      <h3>Etapa 13 — Relação entre visualizações e nota</h3>
+      <pre><code>df.plot(kind="scatter", x="visualizacoes_milhares", y="nota_usuarios")
+plt.title("Relação entre visualizações e nota dos usuários")
+plt.xlabel("Visualizações em milhares")
+plt.ylabel("Nota dos usuários")
+plt.show()</code></pre>
+
+      <h3>Etapa 14 — Top 10 títulos mais bem avaliados</h3>
+      <pre><code>top_10_notas = df.sort_values("nota_usuarios", ascending=False).head(10)
+
+top_10_notas[["titulo", "tipo", "genero", "pais", "nota_usuarios", "visualizacoes_milhares"]]</code></pre>
+
+      <h3>Etapa 15 — Top 10 títulos mais assistidos</h3>
+      <pre><code>top_10_visualizacoes = df.sort_values("visualizacoes_milhares", ascending=False).head(10)
+
+top_10_visualizacoes[["titulo", "tipo", "genero", "pais", "nota_usuarios", "visualizacoes_milhares"]]</code></pre>
+    </section>
+
+    <section>
+      <h2>7. Montagem do dashboard</h2>
+      <p>
+        O dashboard pode ser construído no próprio notebook, em uma página HTML simples, no Looker Studio,
+        no Power BI, no Excel ou em outra ferramenta definida pelo professor.
+      </p>
+
+      <h3>Indicadores obrigatórios</h3>
+      <ul>
+        <li>Total de títulos.</li>
+        <li>Total de filmes.</li>
+        <li>Total de séries.</li>
+        <li>Nota média geral.</li>
+        <li>Duração média dos títulos.</li>
+        <li>Total de visualizações.</li>
+        <li>Gênero com maior quantidade de títulos.</li>
+        <li>Gênero com maior média de avaliação.</li>
+      </ul>
+
+      <h3>Gráficos obrigatórios</h3>
+      <ul>
+        <li>Gráfico de pizza: distribuição entre filmes e séries.</li>
+        <li>Gráfico de barras: quantidade de títulos por gênero.</li>
+        <li>Gráfico de barras: nota média por gênero.</li>
+        <li>Gráfico de barras: visualizações por gênero.</li>
+        <li>Gráfico de barras: títulos por país.</li>
+        <li>Gráfico de linha: quantidade de lançamentos por ano.</li>
+        <li>Gráfico de dispersão: duração x nota.</li>
+      </ul>
+
+      <h3>Exemplo de organização visual do dashboard</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Área do dashboard</th>
+            <th>Conteúdo sugerido</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Topo</td>
+            <td>Título: Dashboard do Catálogo CineStream</td>
+          </tr>
+          <tr>
+            <td>Primeira linha</td>
+            <td>Cards com total de títulos, filmes, séries, nota média e visualizações totais.</td>
+          </tr>
+          <tr>
+            <td>Segunda linha</td>
+            <td>Gráficos de tipo de conteúdo e gêneros mais frequentes.</td>
+          </tr>
+          <tr>
+            <td>Terceira linha</td>
+            <td>Gráficos de nota média por gênero e visualizações por gênero.</td>
+          </tr>
+          <tr>
+            <td>Quarta linha</td>
+            <td>Gráfico de evolução por ano e gráfico de dispersão duração x nota.</td>
+          </tr>
+          <tr>
+            <td>Rodapé</td>
+            <td>Principais descobertas e recomendações para a CineStream.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>8. Perguntas orientadoras para análise</h2>
+      <p>
+        Após gerar os indicadores e gráficos, os alunos devem responder às seguintes perguntas:
+      </p>
+
+      <ol>
+        <li>O catálogo possui mais filmes ou mais séries?</li>
+        <li>Qual é o gênero mais frequente?</li>
+        <li>Qual gênero possui a maior nota média?</li>
+        <li>O gênero mais assistido também é o mais bem avaliado?</li>
+        <li>Qual país possui mais títulos cadastrados?</li>
+        <li>Em quais anos houve maior quantidade de lançamentos?</li>
+        <li>Conteúdos mais longos possuem notas maiores?</li>
+        <li>Os títulos mais visualizados também estão entre os mais bem avaliados?</li>
+        <li>Quais títulos poderiam ser destacados em uma campanha de marketing?</li>
+        <li>Que tipo de conteúdo a CineStream deveria adquirir mais?</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>9. Desafio extra</h2>
+      <p>
+        Para alunos que terminarem mais rápido ou para turmas um pouco mais avançadas, proponha os desafios abaixo:
+      </p>
+
+      <ul>
+        <li>Filtrar apenas conteúdos brasileiros e analisar os gêneros mais frequentes.</li>
+        <li>Comparar a nota média de filmes e séries.</li>
+        <li>Criar uma coluna chamada <code>faixa_nota</code>, classificando os títulos como baixa, média ou alta avaliação.</li>
+        <li>Criar uma coluna chamada <code>faixa_duracao</code>, classificando os títulos como curtos, médios ou longos.</li>
+        <li>Gerar uma recomendação automática dos 5 melhores títulos, considerando nota e visualizações.</li>
+      </ul>
+
+      <h3>Código para comparar nota média de filmes e séries</h3>
+      <pre><code>nota_por_tipo = df.groupby("tipo")["nota_usuarios"].mean()
+
+nota_por_tipo.plot(kind="bar")
+plt.title("Nota média por tipo de conteúdo")
+plt.xlabel("Tipo")
+plt.ylabel("Nota média")
+plt.show()</code></pre>
+
+      <h3>Código para criar faixa de avaliação</h3>
+      <pre><code>def classificar_nota(nota):
+    if nota >= 8.5:
+        return "Alta avaliação"
+    elif nota >= 7.5:
+        return "Média avaliação"
+    else:
+        return "Baixa avaliação"
+
+df["faixa_nota"] = df["nota_usuarios"].apply(classificar_nota)
+
+df[["titulo", "nota_usuarios", "faixa_nota"]].head()</code></pre>
+
+      <h3>Código para recomendar 5 títulos</h3>
+      <pre><code>df["score_recomendacao"] = df["nota_usuarios"] * 0.7 + (df["visualizacoes_milhares"] / df["visualizacoes_milhares"].max()) * 3
+
+recomendados = df.sort_values("score_recomendacao", ascending=False).head(5)
+
+recomendados[["titulo", "tipo", "genero", "nota_usuarios", "visualizacoes_milhares", "score_recomendacao"]]</code></pre>
+    </section>
+
+    <section>
+      <h2>10. Entrega da atividade</h2>
+
+      <h3>O que o grupo deve entregar</h3>
+      <ol>
+        <li>Arquivo <strong>.ipynb</strong> do Google Colab ou Jupyter Notebook com os códigos executados.</li>
+        <li>Dashboard com indicadores e gráficos.</li>
+        <li>Relatório curto, de 1 a 2 páginas, contendo:
+          <ul>
+            <li>principais descobertas sobre o catálogo;</li>
+            <li>gêneros mais fortes e mais fracos;</li>
+            <li>títulos recomendados para destaque;</li>
+            <li>sugestões para aquisição de novos conteúdos;</li>
+            <li>prints dos principais gráficos.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3>Modelo de conclusão esperada</h3>
+      <div class="success">
+        <p>
+          A análise mostrou que a CineStream possui um catálogo equilibrado entre filmes e séries,
+          com destaque para ficção científica, drama e suspense. Os títulos de ficção científica apresentaram
+          alta média de avaliação e grande volume de visualizações, indicando que esse gênero pode ser priorizado
+          em campanhas e futuras aquisições. Também foi possível observar que títulos muito visualizados nem sempre
+          são os mais bem avaliados, o que mostra a importância de analisar múltiplos indicadores.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>11. Rubrica de avaliação</h2>
+
+      <table class="rubrica">
+        <thead>
+          <tr>
+            <th>Critério</th>
+            <th>Excelente</th>
+            <th>Bom</th>
+            <th>Precisa melhorar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Importação e preparação dos dados</td>
+            <td>Importou corretamente a base, verificou tipos de dados e converteu datas quando necessário.</td>
+            <td>Importou a base e realizou parte da preparação.</td>
+            <td>Teve dificuldade para importar ou entender a base.</td>
+          </tr>
+          <tr>
+            <td>Indicadores</td>
+            <td>Calculou todos os indicadores obrigatórios corretamente.</td>
+            <td>Calculou a maioria dos indicadores.</td>
+            <td>Calculou poucos indicadores ou apresentou erros.</td>
+          </tr>
+          <tr>
+            <td>Gráficos</td>
+            <td>Gerou gráficos claros, corretos, bem titulados e alinhados às perguntas da atividade.</td>
+            <td>Gerou gráficos corretos, mas com pouca organização visual.</td>
+            <td>Gráficos incompletos, confusos ou ausentes.</td>
+          </tr>
+          <tr>
+            <td>Análise crítica</td>
+            <td>Apresentou interpretações coerentes, conectando diferentes indicadores.</td>
+            <td>Apresentou interpretações simples, mas relacionadas aos dados.</td>
+            <td>Fez conclusões genéricas ou sem ligação com os dados.</td>
+          </tr>
+          <tr>
+            <td>Recomendações</td>
+            <td>Propôs recomendações úteis para a plataforma, baseadas nas descobertas.</td>
+            <td>Propôs recomendações adequadas, mas pouco detalhadas.</td>
+            <td>Propôs recomendações vagas ou sem base nos dados.</td>
+          </tr>
+          <tr>
+            <td>Organização da entrega</td>
+            <td>Notebook, dashboard e relatório bem organizados e fáceis de entender.</td>
+            <td>Entrega compreensível, mas com pequenos problemas de organização.</td>
+            <td>Entrega incompleta ou desorganizada.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>12. Possível extensão para projeto maior</h2>
+      <p>
+        Esta atividade pode evoluir para um projeto integrador de ADS, conectando Data Science,
+        desenvolvimento web, banco de dados e recomendação de conteúdo.
+      </p>
+
+      <h3>Possíveis evoluções</h3>
+      <ul>
+        <li>Criar uma aplicação web para cadastrar filmes e séries.</li>
+        <li>Salvar o catálogo em um banco de dados relacional.</li>
+        <li>Criar uma API REST para consulta dos títulos.</li>
+        <li>Construir um dashboard web com filtros por gênero, país, ano e tipo.</li>
+        <li>Implementar um sistema simples de recomendação baseado em nota e visualizações.</li>
+        <li>Adicionar análise de sentimentos a partir de comentários dos usuários.</li>
+        <li>Comparar dados fictícios com bases reais, como IMDb, TMDB ou Netflix Dataset.</li>
+      </ul>
+
+      <div class="highlight">
+        <strong>Conexão com ADS:</strong> a atividade permite trabalhar programação, banco de dados,
+        análise de dados, visualização, experiência do usuário, APIs e tomada de decisão baseada em evidências.
+      </div>
+    </section>
+
+    <section>
+      <h2>13. Versão resumida do enunciado para o aluno</h2>
+      <p>
+        Você faz parte da equipe de dados da CineStream, uma plataforma fictícia de streaming.
+        Sua missão é analisar o catálogo de filmes e séries para descobrir padrões sobre gêneros,
+        avaliações, visualizações, países e anos de lançamento.
+      </p>
+
+      <p>Use a base <strong>catalogo_filmes_series.csv</strong> para:</p>
+
+      <ol>
+        <li>importar os dados;</li>
+        <li>calcular indicadores principais;</li>
+        <li>criar gráficos;</li>
+        <li>identificar os gêneros mais frequentes e mais bem avaliados;</li>
+        <li>comparar filmes e séries;</li>
+        <li>propor recomendações para a plataforma.</li>
+      </ol>
+
+      <div class="success">
+        <strong>Entrega final:</strong> notebook com código, dashboard com gráficos e relatório curto com conclusões.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Atividade didática para introdução à Data Science em cursos de ADS.
+    <div class="print-note">Dica: este HTML pode ser salvo como PDF usando a opção de impressão do navegador.</div>
+  </footer>
+</body>
+</html>

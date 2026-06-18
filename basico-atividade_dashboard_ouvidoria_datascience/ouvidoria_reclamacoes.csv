@@ -1,0 +1,41 @@
+id,data_abertura,data_fechamento,setor,categoria,prioridade,status,canal,satisfacao,descricao
+1,2026-02-01,2026-02-03,Secretaria,Atendimento,Média,Resolvida,Presencial,4,Demora no atendimento da secretaria
+2,2026-02-01,2026-02-07,Financeiro,Boleto,Alta,Resolvida,App,3,Boleto com valor incorreto
+3,2026-02-02,,TI,Sistema,Alta,Pendente,App,,Erro ao acessar o portal do aluno
+4,2026-02-03,2026-02-05,Biblioteca,Infraestrutura,Baixa,Resolvida,Site,5,Falta de tomadas na sala de estudos
+5,2026-02-04,2026-02-10,Coordenação,Atendimento,Média,Resolvida,Email,4,Dificuldade para falar com a coordenação
+6,2026-02-05,,Financeiro,Boleto,Alta,Em andamento,App,,Aluno não conseguiu gerar segunda via do boleto
+7,2026-02-06,2026-02-06,TI,Sistema,Média,Resolvida,WhatsApp,5,Senha do portal foi redefinida
+8,2026-02-07,,Secretaria,Documentos,Média,Pendente,Site,,Declaração de matrícula não emitida
+9,2026-02-08,2026-02-11,Infraestrutura,Ar-condicionado,Alta,Resolvida,Presencial,2,Sala de aula com ar-condicionado quebrado
+10,2026-02-09,2026-02-15,Financeiro,Mensalidade,Alta,Resolvida,Email,3,Dúvida sobre desconto na mensalidade
+11,2026-02-10,,Coordenação,Professor,Média,Em andamento,App,,Reclamação sobre atraso recorrente de professor
+12,2026-02-11,2026-02-13,TI,Sistema,Alta,Resolvida,App,4,Falha no login do ambiente virtual
+13,2026-02-12,2026-02-18,Secretaria,Documentos,Baixa,Resolvida,Presencial,5,Histórico escolar entregue com atraso
+14,2026-02-13,,Infraestrutura,Limpeza,Média,Pendente,WhatsApp,,Banheiro do bloco B sem manutenção adequada
+15,2026-02-14,2026-02-21,Biblioteca,Acervo,Baixa,Resolvida,Site,4,Livro solicitado não estava disponível
+16,2026-02-15,,Financeiro,Boleto,Alta,Pendente,App,,Cobrança duplicada no sistema
+17,2026-02-16,2026-02-20,TI,Sistema,Média,Resolvida,Email,4,Erro na visualização das notas
+18,2026-02-17,2026-02-19,Secretaria,Atendimento,Baixa,Resolvida,Presencial,5,Atendente orientou aluno de forma incompleta
+19,2026-02-18,,Coordenação,Matrícula,Alta,Em andamento,App,,Aluno não conseguiu ajustar disciplina no sistema
+20,2026-02-19,2026-02-22,Infraestrutura,Internet,Alta,Resolvida,WhatsApp,3,Internet instável em sala de aula
+21,2026-02-20,,TI,Sistema,Alta,Pendente,App,,Ambiente virtual fora do ar
+22,2026-02-21,2026-02-25,Financeiro,Mensalidade,Média,Resolvida,Email,4,Dificuldade para entender contrato financeiro
+23,2026-02-22,,Biblioteca,Atendimento,Baixa,Pendente,Presencial,,Demora no atendimento do balcão da biblioteca
+24,2026-02-23,2026-03-01,Secretaria,Documentos,Média,Resolvida,Site,3,Erro em declaração emitida
+25,2026-02-24,,Coordenação,Professor,Alta,Em andamento,App,,Ausência de feedback em atividade avaliativa
+26,2026-02-25,2026-02-27,TI,Acesso,Média,Resolvida,WhatsApp,5,Aluno sem acesso ao Wi-Fi institucional
+27,2026-02-26,2026-03-04,Infraestrutura,Ar-condicionado,Alta,Resolvida,Presencial,2,Sala quente durante aula noturna
+28,2026-02-27,,Financeiro,Boleto,Alta,Pendente,App,,Sistema gerou boleto vencido
+29,2026-02-28,2026-03-03,Secretaria,Atendimento,Média,Resolvida,Email,4,Demora na resposta por email
+30,2026-03-01,,TI,Sistema,Alta,Em andamento,App,,Falha ao enviar atividade no ambiente virtual
+31,2026-03-02,2026-03-05,Coordenação,Matrícula,Média,Resolvida,Site,4,Dúvida sobre matrícula em disciplina optativa
+32,2026-03-03,,Infraestrutura,Limpeza,Baixa,Pendente,Presencial,,Corredor do bloco C sujo
+33,2026-03-04,2026-03-08,Biblioteca,Acervo,Baixa,Resolvida,Site,5,Sugestão de compra de novo livro
+34,2026-03-05,,Financeiro,Mensalidade,Alta,Em andamento,WhatsApp,,Aluno questiona reajuste de mensalidade
+35,2026-03-06,2026-03-10,TI,Acesso,Média,Resolvida,App,4,Problema no acesso ao laboratório virtual
+36,2026-03-07,,Secretaria,Documentos,Alta,Pendente,Site,,Diploma ainda não disponibilizado
+37,2026-03-08,2026-03-12,Coordenação,Professor,Média,Resolvida,Email,3,Dúvida sobre critérios de avaliação
+38,2026-03-09,,Infraestrutura,Internet,Alta,Em andamento,App,,Internet caiu durante aula prática
+39,2026-03-10,2026-03-11,TI,Sistema,Baixa,Resolvida,WhatsApp,5,Correção de cadastro no portal
+40,2026-03-11,,Financeiro,Boleto,Média,Pendente,Email,,Aluno não recebeu boleto no email

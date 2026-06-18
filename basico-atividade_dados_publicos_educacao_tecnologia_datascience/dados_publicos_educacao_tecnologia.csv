@@ -1,0 +1,41 @@
+id_escola,nome_escola,municipio,estado,zona,etapa_ensino,alunos_matriculados,professores,possui_internet,velocidade_internet_mbps,possui_laboratorio_info,computadores_alunos,usa_plataforma_digital,taxa_aprovacao,nota_media_portugues,nota_media_matematica,ideb
+1001,Escola Municipal Paulo Freire,Campina Grande,PB,Urbana,Fundamental I,420,28,Sim,100,Sim,35,Sim,91.5,6.8,6.5,5.7
+1002,Escola Estadual Ariano Suassuna,Campina Grande,PB,Urbana,Fundamental II,610,42,Sim,200,Sim,48,Sim,88.2,6.4,6.1,5.4
+1003,Escola Rural Lagoa Verde,Campina Grande,PB,Rural,Fundamental I,180,14,Sim,20,Não,8,Não,82.1,5.7,5.4,4.6
+1004,Escola Municipal Maria Clara,João Pessoa,PB,Urbana,Fundamental I,530,36,Sim,150,Sim,40,Sim,93.0,7.1,6.9,6.0
+1005,Escola Estadual Sol Nascente,João Pessoa,PB,Urbana,Ensino Médio,720,55,Sim,300,Sim,60,Sim,86.4,6.5,6.2,5.5
+1006,Escola Rural Boa Esperança,João Pessoa,PB,Rural,Fundamental II,240,18,Sim,30,Não,10,Não,80.3,5.5,5.2,4.4
+1007,Escola Municipal Chico Mendes,Patos,PB,Urbana,Fundamental I,390,25,Sim,80,Sim,25,Sim,89.7,6.3,6.0,5.2
+1008,Escola Estadual Sertão Digital,Patos,PB,Urbana,Ensino Médio,580,39,Sim,120,Sim,42,Sim,84.5,6.1,5.9,5.0
+1009,Escola Rural São José,Patos,PB,Rural,Fundamental I,160,12,Não,0,Não,4,Não,76.2,5.1,4.8,4.0
+1010,Escola Municipal Monteiro Lobato,Sousa,PB,Urbana,Fundamental II,450,31,Sim,100,Sim,30,Sim,87.9,6.4,6.1,5.3
+1011,Escola Estadual Caminho do Saber,Sousa,PB,Urbana,Ensino Médio,690,48,Sim,150,Sim,50,Sim,85.8,6.2,6.0,5.2
+1012,Escola Rural Várzea Alegre,Sousa,PB,Rural,Fundamental I,130,10,Não,0,Não,3,Não,74.9,4.9,4.7,3.9
+1013,Escola Municipal Luiz Gonzaga,Cajazeiras,PB,Urbana,Fundamental I,360,24,Sim,70,Sim,22,Sim,88.8,6.2,5.9,5.1
+1014,Escola Estadual Ciência Jovem,Cajazeiras,PB,Urbana,Ensino Médio,620,43,Sim,200,Sim,55,Sim,87.1,6.6,6.4,5.6
+1015,Escola Rural Pedra Branca,Cajazeiras,PB,Rural,Fundamental II,210,16,Sim,15,Não,7,Não,79.5,5.4,5.1,4.3
+1016,Escola Municipal Futuro Digital,Recife,PE,Urbana,Fundamental II,760,52,Sim,300,Sim,70,Sim,92.0,7.2,7.0,6.3
+1017,Escola Estadual Porto do Saber,Recife,PE,Urbana,Ensino Médio,830,61,Sim,250,Sim,65,Sim,88.9,6.8,6.5,5.9
+1018,Escola Rural Rio Claro,Recife,PE,Rural,Fundamental I,190,13,Sim,25,Não,6,Não,81.0,5.6,5.3,4.5
+1019,Escola Municipal Capibaribe,Olinda,PE,Urbana,Fundamental I,510,34,Sim,150,Sim,38,Sim,90.7,6.9,6.6,5.8
+1020,Escola Estadual Tecnologia Viva,Olinda,PE,Urbana,Fundamental II,640,44,Sim,200,Sim,52,Sim,89.0,6.7,6.5,5.7
+1021,Escola Rural Mar Azul,Olinda,PE,Rural,Fundamental I,150,11,Não,0,Não,2,Não,75.6,5.0,4.7,3.8
+1022,Escola Municipal Jorge Amado,Salvador,BA,Urbana,Fundamental II,700,49,Sim,180,Sim,50,Sim,86.9,6.5,6.2,5.4
+1023,Escola Estadual Bahia Tech,Salvador,BA,Urbana,Ensino Médio,920,68,Sim,300,Sim,80,Sim,87.8,6.7,6.4,5.6
+1024,Escola Rural Recanto Feliz,Salvador,BA,Rural,Fundamental I,175,12,Sim,10,Não,5,Não,77.3,5.2,4.9,4.1
+1025,Escola Municipal Castro Alves,Feira de Santana,BA,Urbana,Fundamental I,480,33,Sim,90,Sim,32,Sim,88.1,6.3,6.0,5.2
+1026,Escola Estadual Inovação Jovem,Feira de Santana,BA,Urbana,Ensino Médio,790,57,Sim,220,Sim,58,Sim,86.0,6.4,6.1,5.3
+1027,Escola Rural Mandacaru,Feira de Santana,BA,Rural,Fundamental II,230,17,Não,0,Não,6,Não,73.8,4.8,4.6,3.7
+1028,Escola Municipal Tiradentes,Fortaleza,CE,Urbana,Fundamental I,560,38,Sim,120,Sim,40,Sim,89.5,6.6,6.3,5.5
+1029,Escola Estadual Ceará Digital,Fortaleza,CE,Urbana,Ensino Médio,880,64,Sim,250,Sim,75,Sim,88.4,6.8,6.6,5.8
+1030,Escola Rural Lago Azul,Fortaleza,CE,Rural,Fundamental I,165,12,Sim,15,Não,4,Não,78.0,5.3,5.0,4.2
+1031,Escola Municipal Cariri,Sobral,CE,Urbana,Fundamental II,430,29,Sim,100,Sim,34,Sim,91.8,7.0,6.8,6.1
+1032,Escola Estadual Aprender Mais,Sobral,CE,Urbana,Ensino Médio,650,47,Sim,180,Sim,55,Sim,90.1,6.9,6.7,5.9
+1033,Escola Rural Serra Alta,Sobral,CE,Rural,Fundamental I,140,10,Sim,20,Não,5,Não,83.2,5.8,5.5,4.7
+1034,Escola Municipal Horizonte,Belo Horizonte,MG,Urbana,Fundamental II,810,56,Sim,300,Sim,72,Sim,91.2,7.1,6.9,6.2
+1035,Escola Estadual Minas Tech,Belo Horizonte,MG,Urbana,Ensino Médio,940,70,Sim,350,Sim,90,Sim,89.6,6.9,6.7,6.0
+1036,Escola Rural Campo Claro,Belo Horizonte,MG,Rural,Fundamental I,200,15,Sim,30,Não,9,Não,82.7,5.7,5.4,4.6
+1037,Escola Municipal Pampulha,Uberlândia,MG,Urbana,Fundamental I,600,41,Sim,150,Sim,45,Sim,90.4,6.8,6.5,5.7
+1038,Escola Estadual Dados do Futuro,Uberlândia,MG,Urbana,Fundamental II,720,50,Sim,220,Sim,62,Sim,89.3,6.7,6.5,5.7
+1039,Escola Rural Veredas,Uberlândia,MG,Rural,Fundamental I,155,11,Não,0,Não,3,Não,76.8,5.1,4.8,4.0
+1040,Escola Municipal Nova Geração,São Paulo,SP,Urbana,Fundamental II,980,75,Sim,400,Sim,110,Sim,92.4,7.3,7.1,6.5

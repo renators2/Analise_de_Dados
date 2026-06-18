@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atividade de Data Science: Dashboard de Reclamações de uma Ouvidoria</title>
+  <style>
+    :root {
+      --primary: #1f4e79;
+      --secondary: #e8f1fb;
+      --accent: #f4b400;
+      --text: #1f2933;
+      --muted: #5f6c7b;
+      --border: #d9e2ec;
+      --success: #2f855a;
+      --warning: #b7791f;
+      --danger: #c53030;
+      --bg: #f8fafc;
+      --card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #12324f);
+      color: white;
+      padding: 42px 28px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.1rem;
+    }
+
+    header p {
+      max-width: 900px;
+      margin: 14px auto 0;
+      font-size: 1.05rem;
+      opacity: 0.95;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    h2 {
+      color: var(--primary);
+      margin-top: 0;
+      border-left: 6px solid var(--accent);
+      padding-left: 12px;
+    }
+
+    h3 {
+      color: #12324f;
+      margin-top: 24px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .info-card {
+      background: var(--secondary);
+      border: 1px solid #c7def5;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .info-card strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 10px;
+      margin: 4px 4px 4px 0;
+      border-radius: 999px;
+      background: #eef2f7;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .highlight {
+      background: #fff8e1;
+      border-left: 6px solid var(--accent);
+      padding: 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+
+    .success {
+      background: #ecfdf5;
+      border-left: 6px solid var(--success);
+      padding: 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+
+    .warning {
+      background: #fffbeb;
+      border-left: 6px solid var(--warning);
+      padding: 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+
+    .danger {
+      background: #fff5f5;
+      border-left: 6px solid var(--danger);
+      padding: 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+
+    ol li, ul li {
+      margin-bottom: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.95rem;
+      background: white;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--primary);
+      color: white;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 18px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      border: 1px solid #1e293b;
+    }
+
+    code {
+      font-family: Consolas, Monaco, "Courier New", monospace;
+    }
+
+    .csv-box {
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .rubrica td:first-child {
+      font-weight: bold;
+      width: 22%;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 26px;
+      font-size: 0.9rem;
+    }
+
+    .print-note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    @media print {
+      header {
+        background: white;
+        color: black;
+        border-bottom: 2px solid #ccc;
+      }
+
+      body {
+        background: white;
+      }
+
+      section {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      pre {
+        white-space: pre-wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Atividade de Data Science: Dashboard de Reclamações de uma Ouvidoria</h1>
+    <p>
+      Uma atividade prática para alunos iniciantes de ADS aprenderem análise exploratória de dados,
+      indicadores, gráficos e tomada de decisão usando uma base fictícia de reclamações universitárias.
+    </p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Visão geral da atividade</h2>
+      <p>
+        Nesta atividade, os alunos irão atuar como uma equipe de dados responsável por analisar as reclamações
+        recebidas pela ouvidoria de uma instituição de ensino fictícia. A partir de uma base de dados em CSV,
+        eles deverão limpar, analisar, gerar indicadores e montar um pequeno dashboard com gráficos e conclusões.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <strong>Público-alvo</strong>
+          Alunos iniciantes de Análise e Desenvolvimento de Sistemas.
+        </div>
+        <div class="info-card">
+          <strong>Duração sugerida</strong>
+          2 a 4 horas de aula prática.
+        </div>
+        <div class="info-card">
+          <strong>Ferramenta sugerida</strong>
+          Google Colab, Jupyter Notebook ou VS Code com Python.
+        </div>
+        <div class="info-card">
+          <strong>Entrega</strong>
+          Notebook, dashboard simples e relatório curto com conclusões.
+        </div>
+      </div>
+
+      <h3>Competências trabalhadas</h3>
+      <span class="tag">Leitura de CSV</span>
+      <span class="tag">Pandas</span>
+      <span class="tag">Limpeza de dados</span>
+      <span class="tag">Indicadores</span>
+      <span class="tag">Visualização de dados</span>
+      <span class="tag">Dashboard</span>
+      <span class="tag">Tomada de decisão</span>
+      <span class="tag">Comunicação de resultados</span>
+    </section>
+
+    <section>
+      <h2>2. Situação-problema</h2>
+      <p>
+        A Universidade Fictícia ABC possui uma ouvidoria que recebe reclamações, sugestões e solicitações dos alunos.
+        A direção percebeu que o volume de reclamações está aumentando, mas ainda não sabe exatamente:
+      </p>
+
+      <ul>
+        <li>quais setores recebem mais reclamações;</li>
+        <li>quais tipos de problema aparecem com maior frequência;</li>
+        <li>qual é o tempo médio de resolução das demandas;</li>
+        <li>quais reclamações ainda estão pendentes;</li>
+        <li>quais setores precisam de maior atenção da gestão.</li>
+      </ul>
+
+      <div class="highlight">
+        <strong>Missão dos alunos:</strong> usar Data Science para transformar dados da ouvidoria em informações úteis
+        para a tomada de decisão.
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Objetivos de aprendizagem</h2>
+      <p>Ao final da atividade, o aluno deverá ser capaz de:</p>
+
+      <ol>
+        <li>importar uma base de dados em formato CSV;</li>
+        <li>entender o significado das colunas da base;</li>
+        <li>identificar problemas simples nos dados;</li>
+        <li>calcular indicadores como total de reclamações e tempo médio de resolução;</li>
+        <li>agrupar informações por setor, categoria, status e prioridade;</li>
+        <li>criar gráficos de barras, pizza e linha;</li>
+        <li>interpretar os resultados encontrados;</li>
+        <li>propor ações de melhoria com base nos dados.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>4. Dicionário da base de dados</h2>
+      <p>
+        A base representa registros de uma ouvidoria universitária. Cada linha corresponde a uma manifestação registrada.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Coluna</th>
+            <th>Descrição</th>
+            <th>Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>id</td>
+            <td>Identificador único da reclamação.</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>data_abertura</td>
+            <td>Data em que a reclamação foi aberta.</td>
+            <td>2026-02-03</td>
+          </tr>
+          <tr>
+            <td>data_fechamento</td>
+            <td>Data em que a reclamação foi resolvida. Pode ficar vazia se ainda estiver pendente.</td>
+            <td>2026-02-08</td>
+          </tr>
+          <tr>
+            <td>setor</td>
+            <td>Setor responsável pela reclamação.</td>
+            <td>Secretaria</td>
+          </tr>
+          <tr>
+            <td>categoria</td>
+            <td>Tipo principal da reclamação.</td>
+            <td>Atendimento</td>
+          </tr>
+          <tr>
+            <td>prioridade</td>
+            <td>Nível de urgência da manifestação.</td>
+            <td>Alta</td>
+          </tr>
+          <tr>
+            <td>status</td>
+            <td>Situação atual da reclamação.</td>
+            <td>Resolvida</td>
+          </tr>
+          <tr>
+            <td>canal</td>
+            <td>Meio pelo qual a reclamação foi registrada.</td>
+            <td>App</td>
+          </tr>
+          <tr>
+            <td>satisfacao</td>
+            <td>Nota de satisfação dada pelo aluno após o atendimento. Varia de 1 a 5. Pode ficar vazia.</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td>descricao</td>
+            <td>Resumo textual da reclamação.</td>
+            <td>Aluno informou demora no atendimento da secretaria.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>5. Base de dados em CSV</h2>
+      <p>
+        Copie o conteúdo abaixo e salve em um arquivo chamado <strong>ouvidoria_reclamacoes.csv</strong>.
+        Depois, faça o upload no Google Colab ou coloque o arquivo na mesma pasta do notebook.
+      </p>
+
+      <div class="warning">
+        <strong>Observação didática:</strong> a base é fictícia, mas foi criada com situações realistas para fins de aprendizagem.
+      </div>
+
+      <pre class="csv-box"><code>id,data_abertura,data_fechamento,setor,categoria,prioridade,status,canal,satisfacao,descricao
+1,2026-02-01,2026-02-03,Secretaria,Atendimento,Média,Resolvida,Presencial,4,Demora no atendimento da secretaria
+2,2026-02-01,2026-02-07,Financeiro,Boleto,Alta,Resolvida,App,3,Boleto com valor incorreto
+3,2026-02-02,,TI,Sistema,Alta,Pendente,App,,Erro ao acessar o portal do aluno
+4,2026-02-03,2026-02-05,Biblioteca,Infraestrutura,Baixa,Resolvida,Site,5,Falta de tomadas na sala de estudos
+5,2026-02-04,2026-02-10,Coordenação,Atendimento,Média,Resolvida,Email,4,Dificuldade para falar com a coordenação
+6,2026-02-05,,Financeiro,Boleto,Alta,Em andamento,App,,Aluno não conseguiu gerar segunda via do boleto
+7,2026-02-06,2026-02-06,TI,Sistema,Média,Resolvida,WhatsApp,5,Senha do portal foi redefinida
+8,2026-02-07,,Secretaria,Documentos,Média,Pendente,Site,,Declaração de matrícula não emitida
+9,2026-02-08,2026-02-11,Infraestrutura,Ar-condicionado,Alta,Resolvida,Presencial,2,Sala de aula com ar-condicionado quebrado
+10,2026-02-09,2026-02-15,Financeiro,Mensalidade,Alta,Resolvida,Email,3,Dúvida sobre desconto na mensalidade
+11,2026-02-10,,Coordenação,Professor,Média,Em andamento,App,,Reclamação sobre atraso recorrente de professor
+12,2026-02-11,2026-02-13,TI,Sistema,Alta,Resolvida,App,4,Falha no login do ambiente virtual
+13,2026-02-12,2026-02-18,Secretaria,Documentos,Baixa,Resolvida,Presencial,5,Histórico escolar entregue com atraso
+14,2026-02-13,,Infraestrutura,Limpeza,Média,Pendente,WhatsApp,,Banheiro do bloco B sem manutenção adequada
+15,2026-02-14,2026-02-21,Biblioteca,Acervo,Baixa,Resolvida,Site,4,Livro solicitado não estava disponível
+16,2026-02-15,,Financeiro,Boleto,Alta,Pendente,App,,Cobrança duplicada no sistema
+17,2026-02-16,2026-02-20,TI,Sistema,Média,Resolvida,Email,4,Erro na visualização das notas
+18,2026-02-17,2026-02-19,Secretaria,Atendimento,Baixa,Resolvida,Presencial,5,Atendente orientou aluno de forma incompleta
+19,2026-02-18,,Coordenação,Matrícula,Alta,Em andamento,App,,Aluno não conseguiu ajustar disciplina no sistema
+20,2026-02-19,2026-02-22,Infraestrutura,Internet,Alta,Resolvida,WhatsApp,3,Internet instável em sala de aula
+21,2026-02-20,,TI,Sistema,Alta,Pendente,App,,Ambiente virtual fora do ar
+22,2026-02-21,2026-02-25,Financeiro,Mensalidade,Média,Resolvida,Email,4,Dificuldade para entender contrato financeiro
+23,2026-02-22,,Biblioteca,Atendimento,Baixa,Pendente,Presencial,,Demora no atendimento do balcão da biblioteca
+24,2026-02-23,2026-03-01,Secretaria,Documentos,Média,Resolvida,Site,3,Erro em declaração emitida
+25,2026-02-24,,Coordenação,Professor,Alta,Em andamento,App,,Ausência de feedback em atividade avaliativa
+26,2026-02-25,2026-02-27,TI,Acesso,Média,Resolvida,WhatsApp,5,Aluno sem acesso ao Wi-Fi institucional
+27,2026-02-26,2026-03-04,Infraestrutura,Ar-condicionado,Alta,Resolvida,Presencial,2,Sala quente durante aula noturna
+28,2026-02-27,,Financeiro,Boleto,Alta,Pendente,App,,Sistema gerou boleto vencido
+29,2026-02-28,2026-03-03,Secretaria,Atendimento,Média,Resolvida,Email,4,Demora na resposta por email
+30,2026-03-01,,TI,Sistema,Alta,Em andamento,App,,Falha ao enviar atividade no ambiente virtual
+31,2026-03-02,2026-03-05,Coordenação,Matrícula,Média,Resolvida,Site,4,Dúvida sobre matrícula em disciplina optativa
+32,2026-03-03,,Infraestrutura,Limpeza,Baixa,Pendente,Presencial,,Corredor do bloco C sujo
+33,2026-03-04,2026-03-08,Biblioteca,Acervo,Baixa,Resolvida,Site,5,Sugestão de compra de novo livro
+34,2026-03-05,,Financeiro,Mensalidade,Alta,Em andamento,WhatsApp,,Aluno questiona reajuste de mensalidade
+35,2026-03-06,2026-03-10,TI,Acesso,Média,Resolvida,App,4,Problema no acesso ao laboratório virtual
+36,2026-03-07,,Secretaria,Documentos,Alta,Pendente,Site,,Diploma ainda não disponibilizado
+37,2026-03-08,2026-03-12,Coordenação,Professor,Média,Resolvida,Email,3,Dúvida sobre critérios de avaliação
+38,2026-03-09,,Infraestrutura,Internet,Alta,Em andamento,App,,Internet caiu durante aula prática
+39,2026-03-10,2026-03-11,TI,Sistema,Baixa,Resolvida,WhatsApp,5,Correção de cadastro no portal
+40,2026-03-11,,Financeiro,Boleto,Média,Pendente,Email,,Aluno não recebeu boleto no email</code></pre>
+    </section>
+
+    <section>
+      <h2>6. Roteiro da atividade no Google Colab</h2>
+
+      <h3>Etapa 1 — Importar as bibliotecas</h3>
+      <pre><code>import pandas as pd
+import matplotlib.pyplot as plt</code></pre>
+
+      <h3>Etapa 2 — Carregar a base de dados</h3>
+      <pre><code>df = pd.read_csv("ouvidoria_reclamacoes.csv")
+
+df.head()</code></pre>
+
+      <h3>Etapa 3 — Conhecer a estrutura da base</h3>
+      <pre><code>df.info()
+df.describe(include="all")</code></pre>
+
+      <p>Peça para os alunos responderem:</p>
+      <ul>
+        <li>Quantas linhas existem na base?</li>
+        <li>Quantas colunas existem?</li>
+        <li>Quais colunas possuem valores vazios?</li>
+        <li>Por que algumas reclamações não possuem data de fechamento?</li>
+      </ul>
+
+      <h3>Etapa 4 — Converter as colunas de data</h3>
+      <pre><code>df["data_abertura"] = pd.to_datetime(df["data_abertura"])
+df["data_fechamento"] = pd.to_datetime(df["data_fechamento"])
+
+df.info()</code></pre>
+
+      <h3>Etapa 5 — Criar a coluna tempo de resolução</h3>
+      <pre><code>df["tempo_resolucao_dias"] = (df["data_fechamento"] - df["data_abertura"]).dt.days
+
+df[["id", "data_abertura", "data_fechamento", "tempo_resolucao_dias"]].head()</code></pre>
+
+      <div class="highlight">
+        <strong>Discussão:</strong> quando a reclamação ainda está pendente, o tempo de resolução aparece vazio.
+        Isso não é necessariamente um erro. É uma informação importante sobre o status do atendimento.
+      </div>
+
+      <h3>Etapa 6 — Calcular indicadores principais</h3>
+      <pre><code>total_reclamacoes = len(df)
+total_resolvidas = len(df[df["status"] == "Resolvida"])
+total_pendentes = len(df[df["status"] == "Pendente"])
+total_em_andamento = len(df[df["status"] == "Em andamento"])
+tempo_medio = df["tempo_resolucao_dias"].mean()
+satisfacao_media = df["satisfacao"].mean()
+
+print("Total de reclamações:", total_reclamacoes)
+print("Total resolvidas:", total_resolvidas)
+print("Total pendentes:", total_pendentes)
+print("Total em andamento:", total_em_andamento)
+print("Tempo médio de resolução:", round(tempo_medio, 2), "dias")
+print("Satisfação média:", round(satisfacao_media, 2))</code></pre>
+
+      <h3>Etapa 7 — Reclamações por setor</h3>
+      <pre><code>reclamacoes_por_setor = df["setor"].value_counts()
+reclamacoes_por_setor</code></pre>
+
+      <pre><code>reclamacoes_por_setor.plot(kind="bar")
+plt.title("Quantidade de reclamações por setor")
+plt.xlabel("Setor")
+plt.ylabel("Quantidade")
+plt.xticks(rotation=45)
+plt.show()</code></pre>
+
+      <h3>Etapa 8 — Reclamações por categoria</h3>
+      <pre><code>reclamacoes_por_categoria = df["categoria"].value_counts()
+reclamacoes_por_categoria</code></pre>
+
+      <pre><code>reclamacoes_por_categoria.plot(kind="bar")
+plt.title("Quantidade de reclamações por categoria")
+plt.xlabel("Categoria")
+plt.ylabel("Quantidade")
+plt.xticks(rotation=45)
+plt.show()</code></pre>
+
+      <h3>Etapa 9 — Reclamações por status</h3>
+      <pre><code>status = df["status"].value_counts()
+
+status.plot(kind="pie", autopct="%1.1f%%")
+plt.title("Distribuição das reclamações por status")
+plt.ylabel("")
+plt.show()</code></pre>
+
+      <h3>Etapa 10 — Prioridade das reclamações</h3>
+      <pre><code>prioridade = df["prioridade"].value_counts()
+
+prioridade.plot(kind="bar")
+plt.title("Quantidade de reclamações por prioridade")
+plt.xlabel("Prioridade")
+plt.ylabel("Quantidade")
+plt.show()</code></pre>
+
+      <h3>Etapa 11 — Evolução das reclamações por data</h3>
+      <pre><code>reclamacoes_por_data = df.groupby("data_abertura").size()
+
+reclamacoes_por_data.plot(kind="line", marker="o")
+plt.title("Evolução diária das reclamações")
+plt.xlabel("Data de abertura")
+plt.ylabel("Quantidade de reclamações")
+plt.xticks(rotation=45)
+plt.show()</code></pre>
+
+      <h3>Etapa 12 — Tempo médio de resolução por setor</h3>
+      <pre><code>tempo_por_setor = df.groupby("setor")["tempo_resolucao_dias"].mean().sort_values(ascending=False)
+
+tempo_por_setor.plot(kind="bar")
+plt.title("Tempo médio de resolução por setor")
+plt.xlabel("Setor")
+plt.ylabel("Tempo médio em dias")
+plt.xticks(rotation=45)
+plt.show()</code></pre>
+
+      <h3>Etapa 13 — Satisfação média por setor</h3>
+      <pre><code>satisfacao_por_setor = df.groupby("setor")["satisfacao"].mean().sort_values()
+
+satisfacao_por_setor.plot(kind="bar")
+plt.title("Satisfação média por setor")
+plt.xlabel("Setor")
+plt.ylabel("Nota média de satisfação")
+plt.xticks(rotation=45)
+plt.show()</code></pre>
+    </section>
+
+    <section>
+      <h2>7. Montagem do dashboard</h2>
+      <p>
+        O dashboard pode ser construído no próprio notebook, em uma página HTML simples,
+        no Looker Studio, no Power BI, no Excel ou em outra ferramenta escolhida pelo professor.
+      </p>
+
+      <h3>Indicadores obrigatórios</h3>
+      <ul>
+        <li>Total de reclamações registradas.</li>
+        <li>Total de reclamações resolvidas.</li>
+        <li>Total de reclamações pendentes.</li>
+        <li>Total de reclamações em andamento.</li>
+        <li>Tempo médio de resolução.</li>
+        <li>Satisfação média dos alunos.</li>
+      </ul>
+
+      <h3>Gráficos obrigatórios</h3>
+      <ul>
+        <li>Gráfico de barras: reclamações por setor.</li>
+        <li>Gráfico de barras: reclamações por categoria.</li>
+        <li>Gráfico de pizza: reclamações por status.</li>
+        <li>Gráfico de linha: evolução das reclamações por data.</li>
+        <li>Gráfico de barras: tempo médio de resolução por setor.</li>
+      </ul>
+
+      <h3>Exemplo de organização visual do dashboard</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Área do dashboard</th>
+            <th>Conteúdo sugerido</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Topo</td>
+            <td>Título: Dashboard da Ouvidoria Universitária</td>
+          </tr>
+          <tr>
+            <td>Primeira linha</td>
+            <td>Cards com indicadores principais: total, resolvidas, pendentes, tempo médio e satisfação média.</td>
+          </tr>
+          <tr>
+            <td>Segunda linha</td>
+            <td>Gráficos de reclamações por setor e por categoria.</td>
+          </tr>
+          <tr>
+            <td>Terceira linha</td>
+            <td>Gráfico de status e evolução temporal das reclamações.</td>
+          </tr>
+          <tr>
+            <td>Rodapé</td>
+            <td>Três conclusões e três propostas de melhoria.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>8. Perguntas orientadoras para análise</h2>
+      <p>
+        Após gerar os indicadores e gráficos, os alunos devem responder às seguintes perguntas:
+      </p>
+
+      <ol>
+        <li>Qual setor recebeu mais reclamações?</li>
+        <li>Qual categoria de reclamação foi mais frequente?</li>
+        <li>Qual percentual de reclamações ainda está pendente?</li>
+        <li>O tempo médio de resolução está aceitável? Justifique.</li>
+        <li>Qual setor parece ter maior dificuldade para resolver as reclamações rapidamente?</li>
+        <li>Existe relação entre maior número de reclamações e menor satisfação?</li>
+        <li>Quais canais de atendimento são mais usados pelos alunos?</li>
+        <li>As reclamações de prioridade alta estão sendo resolvidas rapidamente?</li>
+        <li>Que problema deveria ser tratado primeiro pela gestão?</li>
+        <li>Que novas colunas poderiam ser adicionadas à base para melhorar a análise?</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>9. Desafio extra</h2>
+      <p>
+        Para alunos que terminarem mais rápido ou para turmas um pouco mais avançadas, proponha os desafios abaixo:
+      </p>
+
+      <ul>
+        <li>Criar um filtro para visualizar apenas reclamações de prioridade alta.</li>
+        <li>Listar as reclamações pendentes ordenadas pela data de abertura.</li>
+        <li>Criar uma coluna indicando se a reclamação foi resolvida em até 3 dias.</li>
+        <li>Calcular o percentual de reclamações resolvidas dentro do prazo.</li>
+        <li>Fazer uma análise simples dos textos da coluna <code>descricao</code>, identificando palavras mais frequentes.</li>
+      </ul>
+
+      <h3>Código para listar reclamações pendentes</h3>
+      <pre><code>pendentes = df[df["status"] == "Pendente"].sort_values("data_abertura")
+
+pendentes[["id", "data_abertura", "setor", "categoria", "prioridade", "descricao"]]</code></pre>
+
+      <h3>Código para verificar reclamações resolvidas em até 3 dias</h3>
+      <pre><code>df["resolvida_ate_3_dias"] = df["tempo_resolucao_dias"] <= 3
+
+df[["id", "status", "tempo_resolucao_dias", "resolvida_ate_3_dias"]].head()</code></pre>
+    </section>
+
+    <section>
+      <h2>10. Entrega da atividade</h2>
+
+      <h3>O que o grupo deve entregar</h3>
+      <ol>
+        <li>Arquivo <strong>.ipynb</strong> do Google Colab ou Jupyter Notebook com os códigos executados.</li>
+        <li>Dashboard com indicadores e gráficos.</li>
+        <li>Relatório curto, de 1 a 2 páginas, contendo:
+          <ul>
+            <li>principais descobertas;</li>
+            <li>problemas identificados;</li>
+            <li>propostas de melhoria para a ouvidoria;</li>
+            <li>prints dos principais gráficos.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3>Modelo de conclusão esperada</h3>
+      <div class="success">
+        <p>
+          A análise mostrou que os setores de TI e Financeiro concentram uma parte significativa das reclamações.
+          Também foi possível perceber que problemas relacionados a sistema, boleto e mensalidade aparecem com frequência.
+          Recomenda-se priorizar a melhoria do portal do aluno, revisar o fluxo de geração de boletos e acompanhar as reclamações
+          pendentes de alta prioridade.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>11. Rubrica de avaliação</h2>
+
+      <table class="rubrica">
+        <thead>
+          <tr>
+            <th>Critério</th>
+            <th>Excelente</th>
+            <th>Bom</th>
+            <th>Precisa melhorar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Importação e tratamento dos dados</td>
+            <td>Importou corretamente a base, converteu datas e criou novas colunas úteis.</td>
+            <td>Importou a base e fez parte do tratamento necessário.</td>
+            <td>Teve dificuldade para importar ou tratar os dados.</td>
+          </tr>
+          <tr>
+            <td>Indicadores</td>
+            <td>Calculou todos os indicadores obrigatórios corretamente.</td>
+            <td>Calculou a maioria dos indicadores.</td>
+            <td>Calculou poucos indicadores ou apresentou erros.</td>
+          </tr>
+          <tr>
+            <td>Gráficos</td>
+            <td>Gerou gráficos claros, corretos e bem titulados.</td>
+            <td>Gerou gráficos corretos, mas com pouca organização visual.</td>
+            <td>Gráficos incompletos, confusos ou ausentes.</td>
+          </tr>
+          <tr>
+            <td>Interpretação</td>
+            <td>Apresentou conclusões coerentes com os dados.</td>
+            <td>Apresentou conclusões simples, mas relacionadas aos dados.</td>
+            <td>Fez conclusões genéricas ou sem ligação com os gráficos.</td>
+          </tr>
+          <tr>
+            <td>Propostas de melhoria</td>
+            <td>Propôs ações práticas e bem justificadas.</td>
+            <td>Propôs ações adequadas, mas pouco detalhadas.</td>
+            <td>Propôs ações vagas ou sem base nos dados.</td>
+          </tr>
+          <tr>
+            <td>Organização da entrega</td>
+            <td>Notebook, dashboard e relatório bem organizados.</td>
+            <td>Entrega compreensível, mas com pequenos problemas de organização.</td>
+            <td>Entrega incompleta ou desorganizada.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>12. Possível extensão para projeto maior</h2>
+      <p>
+        Esta atividade pode ser transformada em um pequeno projeto interdisciplinar. Os alunos podem criar uma aplicação web
+        simples para cadastrar reclamações e, depois, usar os dados cadastrados para gerar o dashboard.
+      </p>
+
+      <h3>Possíveis evoluções</h3>
+      <ul>
+        <li>Criar uma API REST para cadastro de reclamações.</li>
+        <li>Salvar os dados em banco de dados relacional.</li>
+        <li>Criar uma tela web de dashboard com HTML, CSS e JavaScript.</li>
+        <li>Adicionar filtros por período, setor, status e prioridade.</li>
+        <li>Aplicar Machine Learning para prever se uma reclamação tende a atrasar.</li>
+        <li>Usar NLP para classificar automaticamente a categoria da reclamação com base na descrição.</li>
+      </ul>
+
+      <div class="highlight">
+        <strong>Conexão com ADS:</strong> a atividade conecta programação, banco de dados, análise de dados,
+        visualização, requisitos, experiência do usuário e tomada de decisão baseada em evidências.
+      </div>
+    </section>
+
+    <section>
+      <h2>13. Versão resumida do enunciado para o aluno</h2>
+      <p>
+        Você faz parte da equipe de dados da Universidade Fictícia ABC. Sua missão é analisar os registros da ouvidoria
+        e construir um dashboard que ajude a gestão a entender os principais problemas relatados pelos alunos.
+      </p>
+
+      <p>Use a base <strong>ouvidoria_reclamacoes.csv</strong> para:</p>
+
+      <ol>
+        <li>importar os dados;</li>
+        <li>calcular indicadores principais;</li>
+        <li>criar gráficos;</li>
+        <li>identificar setores e categorias com mais reclamações;</li>
+        <li>analisar tempo de resolução e satisfação;</li>
+        <li>propor melhorias com base nos dados.</li>
+      </ol>
+
+      <div class="success">
+        <strong>Entrega final:</strong> notebook com código, dashboard com gráficos e um relatório curto com conclusões.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Atividade didática para introdução à Data Science em cursos de ADS.
+    <div class="print-note">Dica: este HTML pode ser salvo como PDF usando a opção de impressão do navegador.</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atividade Intermediária de Data Science: Previsão de Evasão Acadêmica</title>
+  <style>
+    :root {
+      --primary: #7f1d1d;
+      --secondary: #fee2e2;
+      --accent: #f59e0b;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #fecaca;
+      --success: #15803d;
+      --warning: #b45309;
+      --danger: #b91c1c;
+      --info: #1d4ed8;
+      --bg: #fff7ed;
+      --card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #450a0a);
+      color: white;
+      padding: 42px 28px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.1rem;
+    }
+
+    header p {
+      max-width: 950px;
+      margin: 14px auto 0;
+      font-size: 1.05rem;
+      opacity: 0.95;
+    }
+
+    main {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(127, 29, 29, 0.06);
+    }
+
+    h2 {
+      color: var(--primary);
+      margin-top: 0;
+      border-left: 6px solid var(--accent);
+      padding-left: 12px;
+    }
+
+    h3 {
+      color: #450a0a;
+      margin-top: 24px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .info-card {
+      background: var(--secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .info-card strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 10px;
+      margin: 4px 4px 4px 0;
+      border-radius: 999px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      font-size: 0.9rem;
+    }
+
+    .highlight {
+      background: #fffbeb;
+      border-left: 6px solid var(--accent);
+      padding: 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+
+    .success {
+      background: #ecfdf5;
+      border-left: 6px solid var(--success);
+      padding: 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+
+    .warning {
+      background: #fff7ed;
+      border-left: 6px solid var(--warning);
+      padding: 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+
+    .danger {
+      background: #fef2f2;
+      border-left: 6px solid var(--danger);
+      padding: 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+
+    .info {
+      background: #eff6ff;
+      border-left: 6px solid var(--info);
+      padding: 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+
+    ol li, ul li {
+      margin-bottom: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.95rem;
+      background: white;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--primary);
+      color: white;
+    }
+
+    tr:nth-child(even) td {
+      background: #fff7ed;
+    }
+
+    pre {
+      background: #111827;
+      color: #f9fafb;
+      padding: 18px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      border: 1px solid #374151;
+    }
+
+    code {
+      font-family: Consolas, Monaco, "Courier New", monospace;
+    }
+
+    .csv-box {
+      max-height: 420px;
+      overflow-y: auto;
+    }
+
+    .rubrica td:first-child {
+      font-weight: bold;
+      width: 22%;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 26px;
+      font-size: 0.9rem;
+    }
+
+    .print-note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    @media print {
+      header {
+        background: white;
+        color: black;
+        border-bottom: 2px solid #ccc;
+      }
+
+      body {
+        background: white;
+      }
+
+      section {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      pre {
+        white-space: pre-wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Atividade Intermediária de Data Science: Previsão de Evasão Acadêmica</h1>
+    <p>
+      Uma atividade prática para alunos de ADS aplicarem Machine Learning supervisionado
+      na identificação de estudantes com maior risco de evasão acadêmica.
+    </p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Visão geral da atividade</h2>
+      <p>
+        Nesta atividade, os alunos irão atuar como uma equipe de dados de uma instituição de ensino.
+        A missão é analisar informações acadêmicas, financeiras e de engajamento dos estudantes para construir
+        um modelo capaz de prever a possibilidade de evasão.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <strong>Nível</strong>
+          Intermediário.
+        </div>
+        <div class="info-card">
+          <strong>Público-alvo</strong>
+          Alunos de ADS com noções básicas de Python, Pandas e gráficos.
+        </div>
+        <div class="info-card">
+          <strong>Duração sugerida</strong>
+          4 a 8 horas de aula prática.
+        </div>
+        <div class="info-card">
+          <strong>Ferramenta sugerida</strong>
+          Google Colab, Jupyter Notebook ou VS Code com Python.
+        </div>
+      </div>
+
+      <h3>Competências trabalhadas</h3>
+      <span class="tag">Machine Learning</span>
+      <span class="tag">Classificação</span>
+      <span class="tag">Pandas</span>
+      <span class="tag">Scikit-learn</span>
+      <span class="tag">Tratamento de dados</span>
+      <span class="tag">One-hot encoding</span>
+      <span class="tag">Treino e teste</span>
+      <span class="tag">Matriz de confusão</span>
+      <span class="tag">Acurácia</span>
+      <span class="tag">Precisão</span>
+      <span class="tag">Recall</span>
+      <span class="tag">Ética em IA</span>
+    </section>
+
+    <section>
+      <h2>2. Situação-problema</h2>
+      <p>
+        A instituição fictícia <strong>Faculdade Tech ABC</strong> percebeu aumento no número de alunos que abandonam
+        o curso antes da conclusão. A coordenação deseja identificar antecipadamente estudantes com maior risco
+        de evasão para oferecer apoio pedagógico, financeiro e psicológico.
+      </p>
+
+      <p>A coordenação quer responder perguntas como:</p>
+
+      <ul>
+        <li>quais variáveis parecem mais associadas à evasão;</li>
+        <li>alunos com muitas faltas possuem maior risco;</li>
+        <li>notas baixas estão relacionadas à evasão;</li>
+        <li>atraso financeiro pode indicar risco de abandono;</li>
+        <li>baixo acesso ao ambiente virtual pode ser um sinal de alerta;</li>
+        <li>é possível criar um modelo simples para prever risco de evasão.</li>
+      </ul>
+
+      <div class="highlight">
+        <strong>Missão dos alunos:</strong> construir um modelo de classificação que preveja se um aluno tem ou não risco
+        de evasão, interpretando os resultados de forma responsável.
+      </div>
+
+      <div class="danger">
+        <strong>Atenção ética:</strong> o modelo não deve ser usado para punir, rotular ou excluir estudantes.
+        O objetivo é apoiar ações de acolhimento e intervenção positiva.
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Objetivos de aprendizagem</h2>
+      <p>Ao final da atividade, o aluno deverá ser capaz de:</p>
+
+      <ol>
+        <li>importar uma base de dados acadêmicos em CSV;</li>
+        <li>identificar a variável-alvo de um problema de classificação;</li>
+        <li>separar variáveis preditoras e variável-alvo;</li>
+        <li>tratar variáveis categóricas usando one-hot encoding;</li>
+        <li>dividir dados em treino e teste;</li>
+        <li>treinar modelos simples de classificação;</li>
+        <li>avaliar o modelo com matriz de confusão, acurácia, precisão, recall e F1-score;</li>
+        <li>interpretar resultados e propor ações institucionais;</li>
+        <li>discutir limites éticos do uso de IA em educação.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>4. Dicionário da base de dados</h2>
+      <p>
+        A base representa estudantes fictícios de cursos superiores. Cada linha corresponde a um aluno.
+        A variável-alvo é <strong>evasao</strong>.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Coluna</th>
+            <th>Descrição</th>
+            <th>Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>id_aluno</td>
+            <td>Identificador único do estudante.</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>curso</td>
+            <td>Curso em que o aluno está matriculado.</td>
+            <td>ADS</td>
+          </tr>
+          <tr>
+            <td>periodo</td>
+            <td>Período atual do aluno no curso.</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>idade</td>
+            <td>Idade do estudante.</td>
+            <td>22</td>
+          </tr>
+          <tr>
+            <td>turno</td>
+            <td>Turno principal do curso.</td>
+            <td>Noite</td>
+          </tr>
+          <tr>
+            <td>media_notas</td>
+            <td>Média geral das notas do aluno.</td>
+            <td>7.4</td>
+          </tr>
+          <tr>
+            <td>frequencia_percentual</td>
+            <td>Percentual de frequência nas aulas.</td>
+            <td>82.5</td>
+          </tr>
+          <tr>
+            <td>disciplinas_reprovadas</td>
+            <td>Quantidade de disciplinas reprovadas.</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>acessos_ava_mes</td>
+            <td>Quantidade de acessos ao ambiente virtual no último mês.</td>
+            <td>18</td>
+          </tr>
+          <tr>
+            <td>atividades_entregues_percentual</td>
+            <td>Percentual de atividades entregues.</td>
+            <td>76.0</td>
+          </tr>
+          <tr>
+            <td>atraso_financeiro_dias</td>
+            <td>Dias de atraso financeiro.</td>
+            <td>15</td>
+          </tr>
+          <tr>
+            <td>bolsista</td>
+            <td>Indica se o estudante possui bolsa.</td>
+            <td>Sim</td>
+          </tr>
+          <tr>
+            <td>trabalha</td>
+            <td>Indica se o estudante trabalha.</td>
+            <td>Sim</td>
+          </tr>
+          <tr>
+            <td>distancia_km</td>
+            <td>Distância aproximada entre residência e instituição.</td>
+            <td>12.5</td>
+          </tr>
+          <tr>
+            <td>participa_monitoria</td>
+            <td>Indica se o estudante participa de monitoria, tutoria ou reforço.</td>
+            <td>Não</td>
+          </tr>
+          <tr>
+            <td>satisfacao_curso</td>
+            <td>Nota de satisfação com o curso, de 1 a 5.</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td>evasao</td>
+            <td>Variável-alvo. Indica se o aluno evadiu ou está em alto risco de evasão.</td>
+            <td>Sim</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>5. Base de dados em CSV</h2>
+      <p>
+        Copie o conteúdo abaixo e salve em um arquivo chamado <strong>evasao_academica.csv</strong>.
+        Depois, faça o upload no Google Colab ou coloque o arquivo na mesma pasta do notebook.
+      </p>
+
+      <div class="warning">
+        <strong>Observação didática:</strong> a base é fictícia. Ela foi criada para fins de aprendizagem e não deve ser usada
+        para tomar decisões reais sobre estudantes.
+      </div>
+
+      <pre class="csv-box"><code>id_aluno,curso,periodo,idade,turno,media_notas,frequencia_percentual,disciplinas_reprovadas,acessos_ava_mes,atividades_entregues_percentual,atraso_financeiro_dias,bolsista,trabalha,distancia_km,participa_monitoria,satisfacao_curso,evasao
+1,ADS,1,19,Noite,8.1,92,0,34,96,0,Não,Não,4.2,Sim,5,Não
+2,ADS,2,22,Noite,5.8,61,3,8,45,38,Não,Sim,18.7,Não,2,Sim
+3,SI,3,24,Manhã,7.4,84,1,24,82,0,Sim,Não,7.5,Sim,4,Não
+4,ADS,1,20,Noite,6.2,68,2,11,58,20,Não,Sim,12.0,Não,3,Sim
+5,CC,4,21,Manhã,8.7,95,0,40,98,0,Sim,Não,5.8,Sim,5,Não
+6,ADS,3,28,Noite,5.5,59,4,6,38,55,Não,Sim,22.4,Não,2,Sim
+7,SI,2,23,Noite,7.0,80,1,22,76,5,Não,Sim,14.3,Não,4,Não
+8,ADS,4,26,Noite,6.0,64,3,9,52,30,Não,Sim,17.1,Não,2,Sim
+9,CC,1,18,Manhã,8.3,91,0,37,94,0,Não,Não,3.2,Sim,5,Não
+10,ADS,2,25,Noite,6.7,73,2,16,65,12,Sim,Sim,19.8,Não,3,Não
+11,SI,5,27,Noite,5.9,62,3,7,48,45,Não,Sim,26.0,Não,2,Sim
+12,ADS,1,19,Manhã,7.8,88,0,29,90,0,Sim,Não,6.0,Sim,4,Não
+13,CC,3,22,Manhã,7.1,82,1,23,79,0,Não,Não,8.5,Não,4,Não
+14,ADS,2,31,Noite,5.4,57,4,5,35,60,Não,Sim,30.5,Não,1,Sim
+15,SI,4,24,Noite,6.5,70,2,14,60,18,Sim,Sim,16.2,Não,3,Sim
+16,ADS,3,21,Noite,8.0,90,0,31,92,0,Sim,Não,7.1,Sim,5,Não
+17,CC,2,20,Manhã,7.6,86,0,28,88,0,Não,Não,4.5,Sim,4,Não
+18,ADS,5,29,Noite,6.1,66,3,10,55,25,Não,Sim,24.7,Não,2,Sim
+19,SI,1,18,Manhã,8.5,94,0,36,97,0,Sim,Não,3.9,Sim,5,Não
+20,ADS,4,27,Noite,6.9,76,1,18,72,10,Não,Sim,20.1,Não,4,Não
+21,ADS,1,20,Noite,5.7,60,2,8,46,28,Não,Sim,15.4,Não,2,Sim
+22,SI,3,23,Noite,7.9,89,0,30,91,0,Sim,Sim,9.6,Sim,5,Não
+23,CC,5,25,Manhã,8.2,93,0,35,95,0,Não,Não,6.7,Sim,5,Não
+24,ADS,2,26,Noite,5.2,54,4,4,32,72,Não,Sim,28.9,Não,1,Sim
+25,SI,2,21,Noite,6.8,77,1,19,70,8,Sim,Sim,13.8,Não,4,Não
+26,ADS,3,32,Noite,5.6,58,5,6,41,48,Não,Sim,31.0,Não,2,Sim
+27,CC,1,19,Manhã,7.5,85,1,26,84,0,Sim,Não,5.1,Sim,4,Não
+28,ADS,4,24,Noite,7.2,81,1,21,78,0,Não,Sim,11.6,Não,4,Não
+29,SI,5,28,Noite,5.3,56,4,5,37,65,Não,Sim,27.4,Não,1,Sim
+30,ADS,1,18,Manhã,8.4,96,0,39,99,0,Sim,Não,2.8,Sim,5,Não
+31,ADS,2,23,Noite,6.3,69,2,13,62,22,Não,Sim,18.0,Não,3,Sim
+32,CC,4,22,Manhã,7.7,87,0,27,86,0,Não,Não,7.9,Sim,4,Não
+33,SI,3,25,Noite,6.6,74,2,15,66,15,Sim,Sim,16.5,Não,3,Não
+34,ADS,5,30,Noite,5.1,51,5,3,29,80,Não,Sim,35.2,Não,1,Sim
+35,CC,2,20,Manhã,8.0,90,0,33,93,0,Sim,Não,4.4,Sim,5,Não
+36,ADS,3,24,Noite,6.4,71,2,14,64,18,Não,Sim,21.0,Não,3,Sim
+37,SI,1,19,Manhã,7.3,83,1,25,81,0,Não,Não,6.2,Sim,4,Não
+38,ADS,4,27,Noite,5.9,63,3,9,50,35,Não,Sim,25.5,Não,2,Sim
+39,CC,5,23,Manhã,8.6,97,0,42,100,0,Sim,Não,3.5,Sim,5,Não
+40,ADS,2,29,Noite,6.0,65,3,10,53,30,Sim,Sim,22.3,Não,2,Sim
+41,SI,4,26,Noite,7.1,79,1,20,75,5,Não,Sim,12.7,Não,4,Não
+42,ADS,1,21,Noite,5.5,58,3,7,40,44,Não,Sim,19.2,Não,2,Sim
+43,CC,3,22,Manhã,7.8,88,0,30,89,0,Não,Não,8.0,Sim,4,Não
+44,ADS,5,28,Noite,6.8,75,1,17,70,10,Sim,Sim,17.6,Não,4,Não
+45,SI,2,20,Manhã,8.2,92,0,38,96,0,Sim,Não,4.9,Sim,5,Não
+46,ADS,3,33,Noite,5.0,50,5,2,25,90,Não,Sim,38.0,Não,1,Sim
+47,CC,1,18,Manhã,7.9,89,0,31,90,0,Não,Não,3.3,Sim,5,Não
+48,ADS,4,25,Noite,6.5,72,2,15,67,20,Não,Sim,20.5,Não,3,Sim
+49,SI,5,27,Noite,7.4,84,1,24,82,0,Sim,Sim,11.4,Sim,4,Não
+50,ADS,2,24,Noite,5.7,60,4,6,43,50,Não,Sim,29.5,Não,2,Sim
+51,ADS,1,19,Manhã,8.8,98,0,45,100,0,Sim,Não,2.5,Sim,5,Não
+52,SI,3,23,Noite,6.9,78,1,18,73,12,Não,Sim,14.9,Não,4,Não
+53,CC,4,24,Manhã,7.6,86,0,29,87,0,Não,Não,6.8,Sim,4,Não
+54,ADS,5,31,Noite,5.4,55,4,4,33,68,Não,Sim,32.0,Não,1,Sim
+55,SI,1,18,Manhã,8.1,91,0,34,94,0,Sim,Não,3.6,Sim,5,Não
+56,ADS,3,26,Noite,6.2,67,3,11,56,26,Não,Sim,23.0,Não,3,Sim
+57,CC,2,21,Manhã,7.3,82,1,24,80,0,Sim,Não,5.7,Sim,4,Não
+58,ADS,4,28,Noite,5.8,62,3,8,49,40,Não,Sim,27.9,Não,2,Sim
+59,SI,5,25,Noite,7.7,87,0,27,85,0,Sim,Sim,10.2,Sim,4,Não
+60,ADS,2,22,Noite,6.6,74,2,16,68,14,Não,Sim,18.4,Não,3,Não</code></pre>
+    </section>
+
+    <section>
+      <h2>6. Roteiro da atividade no Google Colab</h2>
+
+      <h3>Etapa 1 — Importar bibliotecas</h3>
+      <pre><code>import pandas as pd
+import matplotlib.pyplot as plt
+
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report</code></pre>
+
+      <h3>Etapa 2 — Carregar a base de dados</h3>
+      <pre><code>df = pd.read_csv("evasao_academica.csv")
+
+df.head()</code></pre>
+
+      <h3>Etapa 3 — Conhecer a base</h3>
+      <pre><code>df.info()
+df.describe(include="all")</code></pre>
+
+      <p>Peça para os alunos responderem:</p>
+      <ul>
+        <li>Quantos alunos existem na base?</li>
+        <li>Qual é a variável-alvo?</li>
+        <li>Quais variáveis são numéricas?</li>
+        <li>Quais variáveis são categóricas?</li>
+        <li>A base possui valores ausentes?</li>
+      </ul>
+
+      <h3>Etapa 4 — Analisar a distribuição da evasão</h3>
+      <pre><code>df["evasao"].value_counts()</code></pre>
+
+      <pre><code>df["evasao"].value_counts().plot(kind="pie", autopct="%1.1f%%")
+plt.title("Distribuição da evasão acadêmica")
+plt.ylabel("")
+plt.show()</code></pre>
+
+      <div class="info">
+        <strong>Discussão:</strong> se houver muito mais alunos em uma classe do que em outra,
+        o professor pode introduzir o conceito de desbalanceamento de classes.
+      </div>
+
+      <h3>Etapa 5 — Comparar médias entre alunos evadidos e não evadidos</h3>
+      <pre><code>df.groupby("evasao")[[
+    "media_notas",
+    "frequencia_percentual",
+    "disciplinas_reprovadas",
+    "acessos_ava_mes",
+    "atividades_entregues_percentual",
+    "atraso_financeiro_dias",
+    "distancia_km",
+    "satisfacao_curso"
+]].mean()</code></pre>
+
+      <h3>Etapa 6 — Gráfico: frequência média por evasão</h3>
+      <pre><code>df.groupby("evasao")["frequencia_percentual"].mean().plot(kind="bar")
+plt.title("Frequência média por situação de evasão")
+plt.xlabel("Evasão")
+plt.ylabel("Frequência média (%)")
+plt.xticks(rotation=0)
+plt.show()</code></pre>
+
+      <h3>Etapa 7 — Gráfico: média de notas por evasão</h3>
+      <pre><code>df.groupby("evasao")["media_notas"].mean().plot(kind="bar")
+plt.title("Média de notas por situação de evasão")
+plt.xlabel("Evasão")
+plt.ylabel("Média de notas")
+plt.xticks(rotation=0)
+plt.show()</code></pre>
+
+      <h3>Etapa 8 — Gráfico: atraso financeiro por evasão</h3>
+      <pre><code>df.groupby("evasao")["atraso_financeiro_dias"].mean().plot(kind="bar")
+plt.title("Atraso financeiro médio por situação de evasão")
+plt.xlabel("Evasão")
+plt.ylabel("Dias de atraso")
+plt.xticks(rotation=0)
+plt.show()</code></pre>
+
+      <h3>Etapa 9 — Preparar variáveis de entrada e saída</h3>
+      <p>
+        A coluna <code>evasao</code> será a variável que queremos prever.
+        A coluna <code>id_aluno</code> será removida porque é apenas um identificador.
+      </p>
+
+      <pre><code>X = df.drop(columns=["id_aluno", "evasao"])
+y = df["evasao"]
+
+X.head()</code></pre>
+
+      <h3>Etapa 10 — Converter variáveis categóricas com one-hot encoding</h3>
+      <pre><code>X = pd.get_dummies(X, drop_first=True)
+
+X.head()</code></pre>
+
+      <div class="highlight">
+        <strong>Explicação:</strong> modelos de Machine Learning não entendem diretamente textos como "Sim", "Não",
+        "ADS" ou "Noite". Por isso, transformamos categorias em colunas numéricas.
+      </div>
+
+      <h3>Etapa 11 — Dividir dados em treino e teste</h3>
+      <pre><code>X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.25,
+    random_state=42,
+    stratify=y
+)
+
+print("Tamanho do treino:", X_train.shape)
+print("Tamanho do teste:", X_test.shape)</code></pre>
+
+      <h3>Etapa 12 — Treinar modelo com Árvore de Decisão</h3>
+      <pre><code>modelo_arvore = DecisionTreeClassifier(max_depth=4, random_state=42)
+
+modelo_arvore.fit(X_train, y_train)
+
+previsoes_arvore = modelo_arvore.predict(X_test)</code></pre>
+
+      <h3>Etapa 13 — Avaliar a Árvore de Decisão</h3>
+      <pre><code>print("Acurácia:", accuracy_score(y_test, previsoes_arvore))
+
+print("\nMatriz de confusão:")
+print(confusion_matrix(y_test, previsoes_arvore))
+
+print("\nRelatório de classificação:")
+print(classification_report(y_test, previsoes_arvore))</code></pre>
+
+      <h3>Etapa 14 — Treinar modelo com Random Forest</h3>
+      <pre><code>modelo_rf = RandomForestClassifier(
+    n_estimators=100,
+    max_depth=5,
+    random_state=42
+)
+
+modelo_rf.fit(X_train, y_train)
+
+previsoes_rf = modelo_rf.predict(X_test)</code></pre>
+
+      <h3>Etapa 15 — Avaliar o Random Forest</h3>
+      <pre><code>print("Acurácia:", accuracy_score(y_test, previsoes_rf))
+
+print("\nMatriz de confusão:")
+print(confusion_matrix(y_test, previsoes_rf))
+
+print("\nRelatório de classificação:")
+print(classification_report(y_test, previsoes_rf))</code></pre>
+
+      <h3>Etapa 16 — Importância das variáveis</h3>
+      <pre><code>importancias = pd.Series(
+    modelo_rf.feature_importances_,
+    index=X.columns
+).sort_values(ascending=False)
+
+importancias.head(10)</code></pre>
+
+      <pre><code>importancias.head(10).plot(kind="bar")
+plt.title("Top 10 variáveis mais importantes para o modelo")
+plt.xlabel("Variável")
+plt.ylabel("Importância")
+plt.xticks(rotation=45)
+plt.show()</code></pre>
+
+      <h3>Etapa 17 — Simular previsão para um novo aluno</h3>
+      <p>
+        Agora os alunos irão simular um novo estudante e verificar se o modelo prevê evasão.
+        É importante que as colunas do novo aluno fiquem no mesmo formato de <code>X</code>.
+      </p>
+
+      <pre><code>novo_aluno = {
+    "periodo": 2,
+    "idade": 24,
+    "media_notas": 5.9,
+    "frequencia_percentual": 62,
+    "disciplinas_reprovadas": 3,
+    "acessos_ava_mes": 7,
+    "atividades_entregues_percentual": 45,
+    "atraso_financeiro_dias": 40,
+    "distancia_km": 20.0,
+    "satisfacao_curso": 2,
+    "curso_CC": 0,
+    "curso_SI": 0,
+    "turno_Noite": 1,
+    "bolsista_Sim": 0,
+    "trabalha_Sim": 1,
+    "participa_monitoria_Sim": 0
+}
+
+novo_aluno_df = pd.DataFrame([novo_aluno])
+
+# Garante que o novo aluno tenha as mesmas colunas usadas no treino
+novo_aluno_df = novo_aluno_df.reindex(columns=X.columns, fill_value=0)
+
+modelo_rf.predict(novo_aluno_df)</code></pre>
+
+      <h3>Etapa 18 — Probabilidade de evasão</h3>
+      <pre><code>modelo_rf.predict_proba(novo_aluno_df)</code></pre>
+
+      <p>
+        O método <code>predict_proba</code> mostra a probabilidade estimada para cada classe.
+        A ordem das classes pode ser verificada com:
+      </p>
+
+      <pre><code>modelo_rf.classes_</code></pre>
+    </section>
+
+    <section>
+      <h2>7. Explicação das métricas</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Métrica</th>
+            <th>O que significa</th>
+            <th>Por que importa neste problema</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Acurácia</td>
+            <td>Percentual total de acertos do modelo.</td>
+            <td>Boa visão geral, mas pode enganar se as classes estiverem desbalanceadas.</td>
+          </tr>
+          <tr>
+            <td>Precisão</td>
+            <td>Dos alunos previstos como evasão, quantos realmente evadiram.</td>
+            <td>Evita alarmes falsos em excesso.</td>
+          </tr>
+          <tr>
+            <td>Recall</td>
+            <td>Dos alunos que realmente evadiram, quantos o modelo conseguiu identificar.</td>
+            <td>Muito importante, pois a instituição quer encontrar alunos em risco.</td>
+          </tr>
+          <tr>
+            <td>F1-score</td>
+            <td>Média harmônica entre precisão e recall.</td>
+            <td>Ajuda a equilibrar falsos positivos e falsos negativos.</td>
+          </tr>
+          <tr>
+            <td>Matriz de confusão</td>
+            <td>Tabela que mostra acertos e erros por classe.</td>
+            <td>Permite visualizar onde o modelo está errando.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="highlight">
+        <strong>Ponto importante:</strong> neste cenário, deixar de identificar um aluno que realmente está em risco
+        pode ser mais grave do que classificar um aluno como risco e depois confirmar com acompanhamento humano.
+      </div>
+    </section>
+
+    <section>
+      <h2>8. Montagem do dashboard</h2>
+      <p>
+        Além do modelo de Machine Learning, os alunos devem construir um dashboard para apoiar a coordenação acadêmica.
+        O dashboard pode ser feito no próprio notebook, em Power BI, Looker Studio, Excel ou Streamlit.
+      </p>
+
+      <h3>Indicadores obrigatórios</h3>
+      <ul>
+        <li>Total de alunos analisados.</li>
+        <li>Quantidade de alunos com evasão.</li>
+        <li>Percentual de evasão.</li>
+        <li>Média de notas dos alunos evadidos e não evadidos.</li>
+        <li>Frequência média dos alunos evadidos e não evadidos.</li>
+        <li>Atraso financeiro médio por situação de evasão.</li>
+        <li>Acessos médios ao AVA por situação de evasão.</li>
+        <li>Acurácia do modelo.</li>
+        <li>Recall da classe evasão.</li>
+      </ul>
+
+      <h3>Gráficos obrigatórios</h3>
+      <ul>
+        <li>Gráfico de pizza: distribuição da evasão.</li>
+        <li>Gráfico de barras: evasão por curso.</li>
+        <li>Gráfico de barras: média de notas por evasão.</li>
+        <li>Gráfico de barras: frequência média por evasão.</li>
+        <li>Gráfico de barras: atraso financeiro médio por evasão.</li>
+        <li>Gráfico de barras: top 10 variáveis mais importantes.</li>
+        <li>Matriz de confusão do modelo.</li>
+      </ul>
+
+      <h3>Exemplo de organização visual do dashboard</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Área do dashboard</th>
+            <th>Conteúdo sugerido</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Topo</td>
+            <td>Título: Dashboard de Risco de Evasão Acadêmica</td>
+          </tr>
+          <tr>
+            <td>Primeira linha</td>
+            <td>Cards com total de alunos, percentual de evasão, acurácia e recall.</td>
+          </tr>
+          <tr>
+            <td>Segunda linha</td>
+            <td>Distribuição da evasão e evasão por curso.</td>
+          </tr>
+          <tr>
+            <td>Terceira linha</td>
+            <td>Comparação de notas, frequência, AVA e atraso financeiro.</td>
+          </tr>
+          <tr>
+            <td>Quarta linha</td>
+            <td>Importância das variáveis e matriz de confusão.</td>
+          </tr>
+          <tr>
+            <td>Rodapé</td>
+            <td>Recomendações pedagógicas e cuidados éticos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>9. Perguntas orientadoras para análise</h2>
+      <p>
+        Após gerar os indicadores, gráficos e o modelo, os alunos devem responder:
+      </p>
+
+      <ol>
+        <li>Qual é o percentual de evasão na base?</li>
+        <li>Quais variáveis parecem mais diferentes entre alunos evadidos e não evadidos?</li>
+        <li>A frequência média dos alunos evadidos é menor?</li>
+        <li>A média de notas dos alunos evadidos é menor?</li>
+        <li>O atraso financeiro parece ter relação com evasão?</li>
+        <li>O acesso ao AVA pode ser um indicador de engajamento?</li>
+        <li>Qual modelo teve melhor desempenho: Árvore de Decisão ou Random Forest?</li>
+        <li>O modelo errou mais ao prever evasão ou permanência?</li>
+        <li>Qual métrica deveria ser mais valorizada neste problema: acurácia, precisão ou recall?</li>
+        <li>Que ações a instituição poderia tomar com os alunos classificados em risco?</li>
+        <li>Quais cuidados éticos devem ser considerados antes de usar esse modelo na prática?</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>10. Desafio extra</h2>
+      <p>
+        Para turmas mais avançadas, proponha os seguintes desafios:
+      </p>
+
+      <ul>
+        <li>Testar outro algoritmo, como Regressão Logística ou KNN.</li>
+        <li>Normalizar os dados numéricos e comparar o resultado.</li>
+        <li>Criar uma coluna de risco com três níveis: baixo, médio e alto.</li>
+        <li>Usar validação cruzada.</li>
+        <li>Gerar uma lista dos alunos com maior probabilidade de evasão.</li>
+        <li>Criar um dashboard interativo com Streamlit.</li>
+        <li>Explicar o modelo para uma pessoa não técnica.</li>
+      </ul>
+
+      <h3>Código extra: Regressão Logística</h3>
+      <pre><code>from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import Pipeline
+
+modelo_logistico = Pipeline([
+    ("scaler", StandardScaler()),
+    ("modelo", LogisticRegression(max_iter=1000))
+])
+
+modelo_logistico.fit(X_train, y_train)
+
+previsoes_logistico = modelo_logistico.predict(X_test)
+
+print("Acurácia:", accuracy_score(y_test, previsoes_logistico))
+print(confusion_matrix(y_test, previsoes_logistico))
+print(classification_report(y_test, previsoes_logistico))</code></pre>
+
+      <h3>Código extra: lista de alunos com maior probabilidade de evasão</h3>
+      <pre><code>probabilidades = modelo_rf.predict_proba(X)
+
+indice_classe_sim = list(modelo_rf.classes_).index("Sim")
+
+df["probabilidade_evasao"] = probabilidades[:, indice_classe_sim]
+
+alunos_maior_risco = df.sort_values("probabilidade_evasao", ascending=False).head(10)
+
+alunos_maior_risco[[
+    "id_aluno",
+    "curso",
+    "periodo",
+    "media_notas",
+    "frequencia_percentual",
+    "disciplinas_reprovadas",
+    "acessos_ava_mes",
+    "atraso_financeiro_dias",
+    "satisfacao_curso",
+    "probabilidade_evasao"
+]]</code></pre>
+
+      <h3>Código extra: classificação de risco</h3>
+      <pre><code>def classificar_risco(prob):
+    if prob >= 0.70:
+        return "Alto"
+    elif prob >= 0.40:
+        return "Médio"
+    else:
+        return "Baixo"
+
+df["nivel_risco"] = df["probabilidade_evasao"].apply(classificar_risco)
+
+df[["id_aluno", "curso", "probabilidade_evasao", "nivel_risco"]].head()</code></pre>
+    </section>
+
+    <section>
+      <h2>11. Entrega da atividade</h2>
+
+      <h3>O que o grupo deve entregar</h3>
+      <ol>
+        <li>Arquivo <strong>.ipynb</strong> do Google Colab ou Jupyter Notebook com todos os códigos executados.</li>
+        <li>Dashboard com indicadores, gráficos e resultado do modelo.</li>
+        <li>Relatório curto, de 2 a 4 páginas, contendo:
+          <ul>
+            <li>descrição da base de dados;</li>
+            <li>análise exploratória;</li>
+            <li>modelo escolhido;</li>
+            <li>métricas obtidas;</li>
+            <li>variáveis mais importantes;</li>
+            <li>recomendações para reduzir evasão;</li>
+            <li>cuidados éticos no uso do modelo.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3>Modelo de conclusão esperada</h3>
+      <div class="success">
+        <p>
+          A análise mostrou que baixa frequência, menor média de notas, maior número de reprovações,
+          poucos acessos ao AVA, baixa entrega de atividades, atraso financeiro e menor satisfação com o curso
+          aparecem associados ao risco de evasão. O modelo de classificação conseguiu identificar padrões relevantes,
+          mas deve ser usado apenas como ferramenta de apoio. A instituição deve combinar o resultado do modelo
+          com acompanhamento humano, escuta ativa e ações de acolhimento.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>12. Rubrica de avaliação</h2>
+
+      <table class="rubrica">
+        <thead>
+          <tr>
+            <th>Critério</th>
+            <th>Excelente</th>
+            <th>Bom</th>
+            <th>Precisa melhorar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Compreensão do problema</td>
+            <td>Explicou claramente o problema de evasão e a variável-alvo.</td>
+            <td>Entendeu o problema, mas explicou com pouca profundidade.</td>
+            <td>Demonstrou dificuldade em compreender o objetivo da atividade.</td>
+          </tr>
+          <tr>
+            <td>Preparação dos dados</td>
+            <td>Separou variáveis corretamente, aplicou encoding e dividiu treino/teste.</td>
+            <td>Realizou a maior parte da preparação, com pequenos erros.</td>
+            <td>Teve dificuldade na preparação dos dados.</td>
+          </tr>
+          <tr>
+            <td>Modelo de Machine Learning</td>
+            <td>Treinou e comparou modelos, justificando a escolha final.</td>
+            <td>Treinou ao menos um modelo funcional.</td>
+            <td>Modelo ausente, incompleto ou com erros graves.</td>
+          </tr>
+          <tr>
+            <td>Avaliação do modelo</td>
+            <td>Interpretou acurácia, matriz de confusão, precisão, recall e F1-score.</td>
+            <td>Apresentou métricas, mas com interpretação limitada.</td>
+            <td>Apresentou métricas incorretas ou sem interpretação.</td>
+          </tr>
+          <tr>
+            <td>Análise crítica</td>
+            <td>Relacionou os resultados com ações institucionais e limites éticos.</td>
+            <td>Apresentou algumas conclusões úteis.</td>
+            <td>Fez conclusões genéricas ou sem conexão com os dados.</td>
+          </tr>
+          <tr>
+            <td>Dashboard e visualizações</td>
+            <td>Construiu gráficos claros, bem organizados e úteis para decisão.</td>
+            <td>Construiu gráficos corretos, mas com pouca organização visual.</td>
+            <td>Gráficos ausentes, confusos ou incorretos.</td>
+          </tr>
+          <tr>
+            <td>Entrega final</td>
+            <td>Notebook, dashboard e relatório completos, organizados e bem apresentados.</td>
+            <td>Entrega compreensível, com pequenos problemas de organização.</td>
+            <td>Entrega incompleta ou desorganizada.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>13. Discussão ética obrigatória</h2>
+      <p>
+        Antes de finalizar a atividade, promova uma discussão com a turma sobre o uso responsável de dados acadêmicos.
+      </p>
+
+      <h3>Perguntas para debate</h3>
+      <ol>
+        <li>Um modelo pode errar ao classificar um aluno como risco de evasão?</li>
+        <li>O que pode acontecer se a instituição usar o modelo de forma punitiva?</li>
+        <li>Quais dados seriam sensíveis e exigiriam maior cuidado?</li>
+        <li>Como garantir privacidade dos estudantes?</li>
+        <li>O aluno deveria saber que seus dados estão sendo usados em modelos preditivos?</li>
+        <li>Como transformar a previsão em acolhimento e não em discriminação?</li>
+      </ol>
+
+      <div class="danger">
+        <strong>Mensagem central:</strong> Machine Learning em educação deve ser usado para apoiar pessoas,
+        não para substituir o julgamento humano ou reforçar desigualdades.
+      </div>
+    </section>
+
+    <section>
+      <h2>14. Possível extensão para projeto maior</h2>
+      <p>
+        Esta atividade pode evoluir para um projeto integrador de ADS combinando Data Science, Backend, Frontend,
+        Banco de Dados e Engenharia de Software.
+      </p>
+
+      <h3>Possíveis evoluções</h3>
+      <ul>
+        <li>Criar uma API REST para cadastrar alunos e indicadores acadêmicos.</li>
+        <li>Salvar os dados em PostgreSQL ou MySQL.</li>
+        <li>Criar uma tela web para exibir o risco de evasão.</li>
+        <li>Construir um dashboard com filtros por curso, período e turno.</li>
+        <li>Gerar alertas para coordenação acadêmica.</li>
+        <li>Criar recomendações automáticas de intervenção.</li>
+        <li>Adicionar explicabilidade do modelo usando gráficos de importância das variáveis.</li>
+        <li>Implementar controle de acesso para proteger dados sensíveis.</li>
+      </ul>
+
+      <div class="highlight">
+        <strong>Conexão com ADS:</strong> a atividade conecta programação, banco de dados, análise de dados,
+        Machine Learning, dashboards, ética em IA, privacidade e tomada de decisão institucional.
+      </div>
+    </section>
+
+    <section>
+      <h2>15. Versão resumida do enunciado para o aluno</h2>
+      <p>
+        Você faz parte da equipe de dados da Faculdade Tech ABC. A coordenação deseja identificar alunos
+        com maior risco de evasão para oferecer apoio antes que abandonem o curso.
+      </p>
+
+      <p>Use a base <strong>evasao_academica.csv</strong> para:</p>
+
+      <ol>
+        <li>importar e analisar os dados;</li>
+        <li>identificar padrões relacionados à evasão;</li>
+        <li>preparar os dados para Machine Learning;</li>
+        <li>treinar modelos de classificação;</li>
+        <li>avaliar os modelos com métricas adequadas;</li>
+        <li>identificar variáveis importantes;</li>
+        <li>construir um dashboard;</li>
+        <li>propor ações para reduzir a evasão;</li>
+        <li>discutir cuidados éticos no uso desse tipo de modelo.</li>
+      </ol>
+
+      <div class="success">
+        <strong>Entrega final:</strong> notebook com código, dashboard com gráficos e relatório com análise, métricas,
+        conclusões, recomendações e discussão ética.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Atividade intermediária de Data Science para cursos de ADS.
+    <div class="print-note">Dica: este HTML pode ser salvo como PDF usando a opção de impressão do navegador.</div>
+  </footer>
+</body>
+</html>
